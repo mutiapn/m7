@@ -1,286 +1,357 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modul Interaktif Informatika Kelas 7</title>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1e40af;
-      --accent: #059669;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif Informatika Kelas 7</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
+    <script>
+        // Konfigurasi palet warna Soft Blue + Lavender sesuai referensi
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Biru muda: warna utama
+                        softblue: {
+                            light: '#DCEBFA',
+                            DEFAULT: '#A9C7E8',
+                            dark: '#8DB3DE',
+                        },
+                        // Lavender: aksen dan elemen interaktif
+                        lavender: {
+                            light: '#EFEAF9',
+                            DEFAULT: '#C5B4E3',
+                            dark: '#B09AD8',
+                        },
+                        // Putih keabu-abuan: latar belakang
+                        bgsoft: '#F6F5FA',
+                        // Biru gelap: teks dan judul
+                        darkblue: {
+                            DEFAULT: '#4A6282',
+                            deep: '#334866',
+                            muted: '#667C99',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    <style>
+        /* Sembunyikan scrollbar horizontal pada bilah tab di layar mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: white;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    }
-
-    header h1 {
-      font-size: 1.85rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-    }
-
-    header p {
-      font-size: 1rem;
-      opacity: 0.9;
-    }
-
-    main {
-      max-width: 960px;
-      width: 100%;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-      flex: 1;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 0.6rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-
-    .filter-btn {
-      padding: 0.5rem 1.2rem;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    .section-group {
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #1e293b;
-      padding-bottom: 0.6rem;
-      margin-bottom: 1.2rem;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-      border-color: var(--primary);
-    }
-
-    .card.uh-card:hover {
-      border-color: var(--accent);
-    }
-
-    .badge {
-      display: inline-block;
-      width: fit-content;
-      padding: 0.25rem 0.7rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      border-radius: 6px;
-      margin-bottom: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .badge-materi {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .badge-uh {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 0.45rem;
-      color: var(--text-main);
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-    }
-
-    .card-footer {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.75rem;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    .card.uh-card .card-footer {
-      color: var(--accent);
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      background: var(--card-bg);
-    }
-  </style>
+        /* Pola titik halus bernuansa biru muda */
+        .bg-soft-dots {
+            background-image: radial-gradient(rgba(74, 98, 130, 0.10) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-bgsoft bg-soft-dots text-darkblue antialiased min-h-screen flex flex-col selection:bg-lavender-light selection:text-darkblue-deep">
 
-  <header>
-    <h1>Modul Interaktif Informatika Kelas 7</h1>
-    <p>Pilih materi pembelajaran atau ulangan harian untuk memulai</p>
-  </header>
+    <!-- ==========================================
+         HEADER UTAMA (MOBILE-FIRST)
+         ========================================== -->
+    <header class="bg-gradient-to-r from-softblue-light via-softblue to-lavender text-darkblue-deep sticky top-0 z-50 shadow-sm border-b border-softblue-dark/40">
+        <div class="max-w-4xl mx-auto px-4 pt-4 pb-3">
+            <div class="flex items-center justify-between gap-3 mb-3.5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-white/75 backdrop-blur-sm border border-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-book-open-reader text-lg text-darkblue-deep"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/70 text-darkblue-deep px-2.5 py-0.5 rounded-full">
+                            Informatika • Kelas VII
+                        </span>
+                        <h1 class="text-lg sm:text-2xl font-black tracking-tight leading-tight mt-0.5 text-darkblue-deep">
+                            Modul Interaktif Informatika 7
+                        </h1>
+                    </div>
+                </div>
 
-  <main>
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterSection('all', this)">Semua</button>
-      <button class="filter-btn" onclick="filterSection('materi', this)">Materi & Latihan</button>
-      <button class="filter-btn" onclick="filterSection('uh', this)">Ulangan Harian (UH)</button>
-    </div>
+                <!-- Badge Info Modul -->
+                <div class="hidden sm:flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-white px-3.5 py-2 rounded-2xl shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-darkblue text-sm"></i>
+                    <span class="text-xs font-bold text-darkblue-deep">Modul Pembelajaran</span>
+                </div>
+            </div>
 
-    <!-- BAGIAN MATERI & LATIHAN -->
-    <section class="section-group" id="sec-materi">
-      <div class="section-header">
-        <span>📚 Materi Pembelajaran & Latihan</span>
-      </div>
-      <div class="grid">
-        <a href="xls-7.html" class="card">
-          <div>
-            <span class="badge badge-materi">Materi Kelas 7</span>
-            <h3>Analisis Data (Microsoft Excel)</h3>
-            <p>Pengenalan lembar kerja pengolah angka, pengelolaan sel, serta rumus dasar (SUM, AVERAGE, MIN, MAX, COUNT).</p>
-          </div>
-          <div class="card-footer">Buka Materi <span>&rarr;</span></div>
-        </a>
+            <!-- Bilah Filter Tab -->
+            <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filter Menu Modul">
+                <button onclick="filterSection('all')" id="tab-all" class="nav-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-darkblue text-white shadow-sm transition">
+                    <i class="fa-solid fa-layer-group mr-1"></i> Semua Menu
+                </button>
+                <button onclick="filterSection('materi')" id="tab-materi" class="nav-tab px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white/65 hover:bg-white text-darkblue-deep border border-white/80 transition">
+                    <i class="fa-solid fa-book mr-1"></i> Materi Belajar (3)
+                </button>
+                <button onclick="filterSection('latihan')" id="tab-latihan" class="nav-tab px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white/65 hover:bg-white text-darkblue-deep border border-white/80 transition">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> Latihan & UH (3)
+                </button>
+            </nav>
+        </div>
+    </header>
 
-        <a href="latasater7.html" class="card">
-          <div>
-            <span class="badge badge-materi">Latihan Soal</span>
-            <h3>Latihan ASAT / Semester 7</h3>
-            <p>Latihan soal interaktif untuk persiapan Asesmen Sumatif Akhir Tahun (ASAT) Informatika Kelas 7.</p>
-          </div>
-          <div class="card-footer">Mulai Latihan <span>&rarr;</span></div>
-        </a>
-      </div>
-    </section>
+    <!-- ==========================================
+         KONTEN UTAMA
+         ========================================== -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8 flex-1">
 
-    <!-- BAGIAN ULANGAN HARIAN (UH) -->
-    <section class="section-group" id="sec-uh">
-      <div class="section-header">
-        <span>📝 Evaluasi & Ulangan Harian (UH)</span>
-      </div>
-      <div class="grid">
-        <a href="uh7-bk.html" class="card uh-card">
-          <div>
-            <span class="badge badge-uh">Ulangan Harian</span>
-            <h3>UH 7: Berpikir Komputasional</h3>
-            <p>Evaluasi pemahaman algoritma, optimasi penjadwalan, struktur data, dan representasi data.</p>
-          </div>
-          <div class="card-footer">Kerjakan UH <span>&rarr;</span></div>
-        </a>
+        <!-- Banner Sambutan Singkat -->
+        <section class="bg-white rounded-3xl p-5 shadow-sm border border-softblue/60">
+            <h2 class="text-base sm:text-lg font-extrabold text-darkblue-deep">
+                Selamat Datang di Modul Informatika Kelas 7
+            </h2>
+            <p class="text-xs sm:text-sm text-darkblue-muted mt-1 leading-relaxed">
+                Pilih <strong class="text-darkblue-deep">Materi Belajar</strong> untuk memahami konsep beserta simulator praktik, lalu uji kemampuanmu pada menu <strong class="text-darkblue-deep">Latihan & Ulangan Harian</strong>.
+            </p>
+        </section>
 
-        <a href="uh7-xls.html" class="card uh-card">
-          <div>
-            <span class="badge badge-uh">Ulangan Harian</span>
-            <h3>UH 7: Pengolah Angka (Excel)</h3>
-            <p>Evaluasi kompetensi penggunaan formula dan fungsi dasar pengolahan data pada Microsoft Excel.</p>
-          </div>
-          <div class="card-footer">Kerjakan UH <span>&rarr;</span></div>
-        </a>
-      </div>
-    </section>
-  </main>
+        <!-- ==========================================
+             BAGIAN 1: MATERI PEMBELAJARAN
+             ========================================== -->
+        <section id="section-materi" class="space-y-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-2xl bg-softblue text-darkblue-deep flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-book-open text-sm"></i>
+                </span>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-black text-darkblue-deep leading-tight">Materi Pembelajaran</h2>
+                    <p class="text-xs text-darkblue-muted">Pelajari berurutan dari Materi 1 sampai 3</p>
+                </div>
+            </div>
 
-  <footer>
-    &copy; 2026 Modul Interaktif Informatika Kelas 7
-  </footer>
+            <!-- Grid 3 Kartu Materi -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-  <script>
-    function filterSection(type, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+                <!-- MATERI 1: BERPIKIR KOMPUTASIONAL -->
+                <article class="bg-white rounded-3xl border border-softblue/60 hover:border-softblue-dark shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-gradient-to-r from-softblue-light to-softblue p-4 text-darkblue-deep">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-black uppercase tracking-wider bg-white/75 px-2.5 py-0.5 rounded-full">Materi 1</span>
+                                <i class="fa-solid fa-brain text-darkblue text-base"></i>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-black mt-2 leading-snug">Berpikir Komputasional</h3>
+                        </div>
 
-      const secMateri = document.getElementById('sec-materi');
-      const secUh = document.getElementById('sec-uh');
+                        <div class="p-4 space-y-3">
+                            <p class="text-xs text-darkblue-muted leading-relaxed">
+                                Mempelajari 4 pilar berpikir komputasional, algoritma, pola, logika, serta struktur data dasar.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                <span class="bg-softblue-light text-darkblue-deep px-2 py-0.5 rounded-lg">4 Pilar BK</span>
+                                <span class="bg-softblue-light text-darkblue-deep px-2 py-0.5 rounded-lg">Algoritma</span>
+                                <span class="bg-softblue-light text-darkblue-deep px-2 py-0.5 rounded-lg">Queue & Stack</span>
+                            </div>
+                        </div>
+                    </div>
 
-      if (type === 'all') {
-        secMateri.style.display = 'block';
-        secUh.style.display = 'block';
-      } else if (type === 'materi') {
-        secMateri.style.display = 'block';
-        secUh.style.display = 'none';
-      } else if (type === 'uh') {
-        secMateri.style.display = 'none';
-        secUh.style.display = 'block';
-      }
-    }
-  </script>
+                    <div class="px-4 pb-4 pt-1">
+                        <a href="bk7.html" class="w-full py-2.5 px-4 rounded-2xl bg-lavender hover:bg-lavender-dark active:scale-[0.98] text-darkblue-deep text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+                            Buka Materi 1 <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
 
+                <!-- MATERI 2: EXCEL DASAR -->
+                <article class="bg-white rounded-3xl border border-softblue/60 hover:border-softblue-dark shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-gradient-to-r from-softblue to-softblue-light p-4 text-darkblue-deep">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-black uppercase tracking-wider bg-white/75 px-2.5 py-0.5 rounded-full">Materi 2</span>
+                                <i class="fa-solid fa-table text-darkblue text-base"></i>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-black mt-2 leading-snug">Excel Dasar</h3>
+                        </div>
+
+                        <div class="p-4 space-y-3">
+                            <p class="text-xs text-darkblue-muted leading-relaxed">
+                                Mempelajari pengenalan tabel, sel, kolom, baris, serta rumus statistik dasar di spreadsheet.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                <span class="bg-softblue-light text-darkblue-deep px-2 py-0.5 rounded-lg">Tabel & Sel</span>
+                                <span class="bg-softblue-light text-darkblue-deep px-2 py-0.5 rounded-lg">SUM & AVERAGE</span>
+                                <span class="bg-softblue-light text-darkblue-deep px-2 py-0.5 rounded-lg">MAX & MIN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-4 pt-1">
+                        <a href="xls-7.html" class="w-full py-2.5 px-4 rounded-2xl bg-lavender hover:bg-lavender-dark active:scale-[0.98] text-darkblue-deep text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+                            Buka Materi 2 <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- MATERI 3: EXCEL LANJUTAN -->
+                <article class="bg-white rounded-3xl border border-softblue/60 hover:border-softblue-dark shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-gradient-to-r from-softblue to-lavender p-4 text-darkblue-deep">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-black uppercase tracking-wider bg-white/75 px-2.5 py-0.5 rounded-full">Materi 3</span>
+                                <i class="fa-solid fa-chart-line text-darkblue text-base"></i>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-black mt-2 leading-snug">Excel Lanjutan</h3>
+                        </div>
+
+                        <div class="p-4 space-y-3">
+                            <p class="text-xs text-darkblue-muted leading-relaxed">
+                                Mempelajari format sel, referensi absolut ($), logika IF, SUMIF, fungsi teks, serta filter dan validasi data.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                <span class="bg-lavender-light text-darkblue-deep px-2 py-0.5 rounded-lg">IF & SUMIF</span>
+                                <span class="bg-lavender-light text-darkblue-deep px-2 py-0.5 rounded-lg">LEFT/MID/RIGHT</span>
+                                <span class="bg-lavender-light text-darkblue-deep px-2 py-0.5 rounded-lg">Filter & Validasi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-4 pt-1">
+                        <a href="xls7-lanjutan.html" class="w-full py-2.5 px-4 rounded-2xl bg-lavender hover:bg-lavender-dark active:scale-[0.98] text-darkblue-deep text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+                            Buka Materi 3 <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Pembatas Visual -->
+        <div id="section-divider" class="border-t border-dashed border-softblue-dark/60"></div>
+
+        <!-- ==========================================
+             BAGIAN 2: LATIHAN & ULANGAN HARIAN (UH)
+             ========================================== -->
+        <section id="section-latihan" class="space-y-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-2xl bg-lavender text-darkblue-deep flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-pen-ruler text-sm"></i>
+                </span>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-black text-darkblue-deep leading-tight">Latihan & Ulangan Harian</h2>
+                    <p class="text-xs text-darkblue-muted">Evaluasi pemahaman materi dan persiapan ujian</p>
+                </div>
+            </div>
+
+            <!-- Grid 3 Kartu Latihan / UH -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                <!-- UH 1: BERPIKIR KOMPUTASIONAL -->
+                <article class="bg-white rounded-3xl border border-lavender/70 hover:border-lavender-dark shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div class="p-5 space-y-2.5">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-lavender-light text-darkblue-deep px-2.5 py-1 rounded-lg">
+                            <i class="fa-solid fa-clipboard-check"></i> Ulangan Harian 1
+                        </span>
+                        <h3 class="text-base font-black text-darkblue-deep leading-snug">UH Berpikir Komputasional</h3>
+                        <p class="text-xs text-darkblue-muted leading-relaxed">
+                            Latihan soal evaluasi khusus materi Berpikir Komputasional.
+                        </p>
+                    </div>
+
+                    <div class="px-5 pb-5">
+                        <a href="uh7-bk.html" class="w-full py-2.5 px-4 rounded-2xl bg-softblue-light hover:bg-softblue text-darkblue-deep active:scale-[0.98] text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                            Mulai UH 1 <i class="fa-solid fa-play text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- UH 2: ANALISIS DATA (EXCEL) -->
+                <article class="bg-white rounded-3xl border border-lavender/70 hover:border-lavender-dark shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div class="p-5 space-y-2.5">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-lavender-light text-darkblue-deep px-2.5 py-1 rounded-lg">
+                            <i class="fa-solid fa-clipboard-check"></i> Ulangan Harian 2
+                        </span>
+                        <h3 class="text-base font-black text-darkblue-deep leading-snug">UH Analisis Data (Excel)</h3>
+                        <p class="text-xs text-darkblue-muted leading-relaxed">
+                            Latihan soal evaluasi khusus materi Excel dasar dan lanjutan.
+                        </p>
+                    </div>
+
+                    <div class="px-5 pb-5">
+                        <a href="uh7-xls.html" class="w-full py-2.5 px-4 rounded-2xl bg-softblue-light hover:bg-softblue text-darkblue-deep active:scale-[0.98] text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                            Mulai UH 2 <i class="fa-solid fa-play text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- LATIHAN UJIAN AKHIR SEMESTER -->
+                <article class="bg-darkblue text-white rounded-3xl border border-darkblue-deep shadow-md hover:shadow-lg transition flex flex-col justify-between overflow-hidden">
+                    <div class="p-5 space-y-2.5">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-white/15 text-softblue-light px-2.5 py-1 rounded-lg">
+                            <i class="fa-solid fa-trophy text-lavender"></i> Simulasi Ujian
+                        </span>
+                        <h3 class="text-base font-black text-white leading-snug">Latihan Ujian Semester</h3>
+                        <p class="text-xs text-softblue-light/90 leading-relaxed">
+                            Latihan gabungan seluruh materi Berpikir Komputasional dan Excel.
+                        </p>
+                    </div>
+
+                    <div class="px-5 pb-5">
+                        <a href="latasater7.html" class="w-full py-2.5 px-4 rounded-2xl bg-lavender hover:bg-lavender-dark text-darkblue-deep active:scale-[0.98] text-xs font-black flex items-center justify-center gap-2 shadow-sm transition">
+                            Mulai Latihan Ujian <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="bg-white border-t border-softblue/60 py-5 px-4 text-center text-xs text-darkblue-muted mt-6">
+        <p class="font-extrabold text-darkblue-deep">Modul Interaktif Informatika Kelas VII</p>
+        <p class="mt-0.5">Berpikir Komputasional & Analisis Data</p>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT: FILTER TAB
+         ========================================== -->
+    <script>
+        function filterSection(type) {
+            const secMateri = document.getElementById('section-materi');
+            const secLatihan = document.getElementById('section-latihan');
+            const divider = document.getElementById('section-divider');
+
+            // Reset gaya semua tab
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.className = "nav-tab px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white/65 hover:bg-white text-darkblue-deep border border-white/80 transition";
+            });
+
+            // Aktifkan tab yang dipilih
+            const activeTab = document.getElementById(`tab-${type}`);
+            if (activeTab) {
+                activeTab.className = "nav-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-darkblue text-white shadow-sm transition";
+            }
+
+            // Tampilkan atau sembunyikan seksi sesuai pilihan
+            if (type === 'all') {
+                secMateri.classList.remove('hidden');
+                secLatihan.classList.remove('hidden');
+                divider.classList.remove('hidden');
+            } else if (type === 'materi') {
+                secMateri.classList.remove('hidden');
+                secLatihan.classList.add('hidden');
+                divider.classList.add('hidden');
+            } else if (type === 'latihan') {
+                secMateri.classList.add('hidden');
+                secLatihan.classList.remove('hidden');
+                divider.classList.add('hidden');
+            }
+        }
+    </script>
 </body>
 </html>
