@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Lanjutan Interaktif - Informatika Kelas 7</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono untuk Rumus -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        excel: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sembunyikan scrollbar horizontal pada navigasi mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Latar belakang grid halus khas spreadsheet */
+        .bg-grid-excel {
+            background-image: linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Animasi muncul halus */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 bg-grid-excel text-slate-800 antialiased selection:bg-excel-100 selection:text-excel-900">
+
+    <!-- ==========================================
+         STICKY HEADER & NAVIGASI MOBILE-FIRST
+         ========================================== -->
+    <header class="bg-gradient-to-r from-excel-800 via-excel-700 to-teal-700 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-3xl mx-auto px-4 pt-4 pb-3">
+            <!-- Baris Judul -->
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/15 p-2.5 rounded-xl backdrop-blur-sm border border-white/20">
+                        <i class="fa-solid fa-file-excel text-xl text-emerald-300"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full text-emerald-100">Analisis Data • Kelas 7</span>
+                        <h1 class="text-lg sm:text-2xl font-black tracking-tight leading-tight mt-0.5">Excel Tingkat Lanjutan</h1>
+                    </div>
+                </div>
+                <div class="text-right hidden sm:block">
+                    <span class="text-xs text-emerald-200 block">Modul Praktik</span>
+                    <span class="text-sm font-bold text-white">Kurikulum Merdeka</span>
+                </div>
+            </div>
+
+            <!-- Navigasi Bab Horizontal (Bisa digeser di HP) -->
+            <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Menu Materi Excel">
+                <a href="#bab0" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-database text-cyan-300"></i> 1. Konsep Data
+                </a>
+                <a href="#bab1" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-paintbrush text-amber-300"></i> 2. Antarmuka & Format
+                </a>
+                <a href="#bab2" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-lock text-rose-300"></i> 3. Absolut ($)
+                </a>
+                <a href="#bab3" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-code-branch text-sky-300"></i> 4. Logika IF
+                </a>
+                <a href="#bab4" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-calculator text-yellow-300"></i> 5. SUMIF
+                </a>
+                <a href="#bab5" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-font text-pink-300"></i> 6. Fungsi Teks
+                </a>
+                <a href="#bab6" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-filter text-emerald-300"></i> 7. Filter & Validasi
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         KONTEN UTAMA (SINGLE COLUMN MOBILE-FIRST)
+         ========================================== -->
+    <main class="max-w-3xl mx-auto px-4 py-6 space-y-10">
+
+        <!-- Kartu Pembuka -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 mb-2">🚀 Modul Lengkap Analisis Data & Excel Lanjutan</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Setelah menguasai dasar tabel serta fungsi <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs text-excel-700">SUM, COUNT, AVERAGE, MAX, MIN</code>, di sini kamu akan mempelajari konsep dasar data, satuan penyimpanan, antarmuka & pemformatan sel secara utuh, hingga formula tingkat lanjut untuk mengolah data secara profesional!
+            </p>
+        </div>
+
+        <!-- ==========================================
+             BAB 1 (BARU): KONSEP DATA, KAPASITAS & VISUALISASI
+             ========================================== -->
+        <section id="bab0" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-cyan-600 text-white font-black flex items-center justify-center shadow-md">1</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Konsep Data, Kapasitas & Grafik</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+                <!-- Data Mentah vs Informasi & Jenis Data -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-cyan-50/70 border border-cyan-200 p-4 rounded-2xl space-y-2">
+                        <h3 class="font-bold text-cyan-950 text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-shuffle text-cyan-600"></i> Data Mentah vs Informasi
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Data Mentah:</strong> Fakta catatan hasil pengukuran/pengamatan yang belum diolah (contoh: daftar angka tinggi badan 30 siswa).
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Informasi:</strong> Data yang sudah diolah/dianalisis sehingga bermakna (contoh: <em>"Rata-rata tinggi siswa kelas 7 adalah 152 cm"</em>).
+                        </p>
+                    </div>
+                    <div class="bg-teal-50/70 border border-teal-200 p-4 rounded-2xl space-y-2">
+                        <h3 class="font-bold text-teal-950 text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-tags text-teal-600"></i> Kualitatif vs Kuantitatif
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Data Kualitatif (Deskriptif):</strong> Berupa kata-kata, mutu, atau sifat (contoh: <em>rasa kantin enak, ruang kelas bersih, warna baju</em>).
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Data Kuantitatif (Numerik):</strong> Berupa angka yang dapat diukur/dihitung (contoh: <em>berat 45 kg, nilai 88, 32 siswa</em>).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Satuan Penyimpanan Digital & Kalkulator Interaktif -->
+                <div class="bg-slate-900 text-white p-4 sm:p-5 rounded-2xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-cyan-400"><i class="fa-solid fa-hard-drive mr-1"></i> Satuan Ukuran Data Digital</span>
+                        <span class="text-[10px] font-mono bg-white/10 px-2 py-0.5 rounded">1 Byte = 8 Bit • 1 KB ≈ 1.024 Byte</span>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-center font-mono text-[11px]">
+                        <div class="bg-slate-800 border border-slate-700 p-2 rounded-xl"><strong class="text-cyan-300 block">Byte (B)</strong>1 Karakter</div>
+                        <div class="bg-slate-800 border border-slate-700 p-2 rounded-xl"><strong class="text-cyan-300 block">KB</strong>1.024 B</div>
+                        <div class="bg-slate-800 border border-slate-700 p-2 rounded-xl"><strong class="text-cyan-300 block">MB</strong>1.024 KB</div>
+                        <div class="bg-slate-800 border border-slate-700 p-2 rounded-xl"><strong class="text-cyan-300 block">GB</strong>1.024 MB</div>
+                        <div class="bg-slate-800 border border-slate-700 p-2 rounded-xl col-span-2 sm:col-span-1"><strong class="text-cyan-300 block">TB</strong>1.024 GB</div>
+                    </div>
+
+                    <!-- Mini Kalkulator Estimasi Kapasitas -->
+                    <div class="bg-slate-800/90 border border-slate-700 p-3.5 rounded-xl space-y-2.5 text-xs">
+                        <span class="font-bold text-amber-300 block">🧮 Simulator Estimasi Kapasitas Penyimpanan:</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <div>
+                                <label class="text-[10px] text-slate-400 block mb-1">Ukuran per File (KB):</label>
+                                <input type="number" id="cap-size" value="250" min="1" oninput="calcStorage()" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-2.5 py-1.5 font-mono font-bold text-white focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 block mb-1">Jumlah File / Hari:</label>
+                                <input type="number" id="cap-count" value="365" min="1" oninput="calcStorage()" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-2.5 py-1.5 font-mono font-bold text-white focus:outline-none">
+                            </div>
+                            <div class="bg-slate-950/70 border border-slate-700 rounded-lg p-2 flex flex-col justify-center">
+                                <span class="text-[10px] text-slate-400">Total Kebutuhan:</span>
+                                <span id="cap-result" class="font-mono font-extrabold text-emerald-400 text-xs">91.250 KB (≈ 89,1 MB)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interpretasi Data Visual (Diagram Batang) -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-column text-cyan-600"></i> Membaca & Menganalisis Diagram Batang
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Contoh: Data kunjungan harian perpustakaan sekolah. Perhatikan nilai tertinggi, terendah, dan selisih antarhari:</p>
+                    </div>
+                    <!-- Visual Diagram Batang Responsif -->
+                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                        <div class="flex items-end justify-around gap-2 h-32 pt-4 border-b border-slate-200">
+                            <div class="flex flex-col items-center flex-1 h-full justify-end">
+                                <span class="text-[10px] font-bold text-slate-600 mb-1">35</span>
+                                <div class="w-full max-w-[36px] bg-cyan-500 rounded-t-lg transition-all" style="height: 58%"></div>
+                            </div>
+                            <div class="flex flex-col items-center flex-1 h-full justify-end">
+                                <span class="text-[10px] font-bold text-emerald-700 mb-1">60 ★</span>
+                                <div class="w-full max-w-[36px] bg-emerald-500 rounded-t-lg transition-all" style="height: 100%"></div>
+                            </div>
+                            <div class="flex flex-col items-center flex-1 h-full justify-end">
+                                <span class="text-[10px] font-bold text-slate-600 mb-1">45</span>
+                                <div class="w-full max-w-[36px] bg-cyan-500 rounded-t-lg transition-all" style="height: 75%"></div>
+                            </div>
+                            <div class="flex flex-col items-center flex-1 h-full justify-end">
+                                <span class="text-[10px] font-bold text-slate-600 mb-1">40</span>
+                                <div class="w-full max-w-[36px] bg-cyan-500 rounded-t-lg transition-all" style="height: 67%"></div>
+                            </div>
+                            <div class="flex flex-col items-center flex-1 h-full justify-end">
+                                <span class="text-[10px] font-bold text-rose-600 mb-1">25 ▼</span>
+                                <div class="w-full max-w-[36px] bg-rose-400 rounded-t-lg transition-all" style="height: 42%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-around text-[11px] font-bold text-slate-600 mt-1.5">
+                            <span>Senin</span><span>Selasa</span><span>Rabu</span><span>Kamis</span><span>Jumat</span>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                            <div class="bg-emerald-50 text-emerald-800 p-2 rounded-lg"><strong>Tertinggi:</strong> Selasa (60 siswa)</div>
+                            <div class="bg-rose-50 text-rose-800 p-2 rounded-lg"><strong>Terendah:</strong> Jumat (25 siswa)</div>
+                            <div class="bg-cyan-50 text-cyan-800 p-2 rounded-lg"><strong>Selisih Terkecil:</strong> Rabu–Kamis (5 siswa)</div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500">
+                        💡 <strong>Jenis Grafik Lain di Excel:</strong> <em>Line Chart</em> (Grafik Garis) untuk melihat tren kenaikan/penurunan dari waktu ke waktu, dan <em>Pie Chart</em> (Diagram Lingkaran) untuk melihat persentase bagian dari keseluruhan (100%).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 2: ANTARMUKA, QAT, FONT STYLE, ALIGNMENT & FORMAT SEL
+             ========================================== -->
+        <section id="bab1" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-excel-600 text-white font-black flex items-center justify-center shadow-md">2</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Antarmuka, Formatting & Format Sel</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-6">
+                <!-- Quick Access Toolbar (Lengkap) -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-500"></i> Quick Access Toolbar (QAT) Lengkap
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            <strong>Quick Access Toolbar</strong> adalah bilah tombol pintas yang terletak di <strong>pojok kiri atas</strong> jendela Excel (di atas Ribbon). Fungsinya agar perintah yang paling sering dipakai bisa diakses hanya dengan <strong>1 kali klik</strong> tanpa perlu berpindah-pindah tab menu. Isinya dapat ditambah atau dikurangi lewat ikon panah kecil (<em>Customize Quick Access Toolbar</em>).
+                        </p>
+                    </div>
+
+                    <!-- Daftar Lengkap Tombol QAT -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-floppy-disk text-excel-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Save (<code class="font-mono text-[11px]">Ctrl+S</code>):</strong> Menyimpan perubahan file workbook saat ini.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-cloud-arrow-up text-sky-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>AutoSave:</strong> Menyimpan otomatis ke cloud (OneDrive) secara real-time (Excel 365).</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-rotate-left text-indigo-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Undo (<code class="font-mono text-[11px]">Ctrl+Z</code>):</strong> Membatalkan aksi/ketikan terakhir yang baru dilakukan.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-rotate-right text-purple-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Redo / Repeat (<code class="font-mono text-[11px]">Ctrl+Y</code>):</strong> Mengembalikan aksi yang sempat dibatalkan oleh Undo.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-regular fa-file text-slate-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>New (<code class="font-mono text-[11px]">Ctrl+N</code>):</strong> Membuat buku kerja (workbook) kosong baru dengan cepat.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-regular fa-folder-open text-amber-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Open (<code class="font-mono text-[11px]">Ctrl+O</code>):</strong> Membuka file Excel yang sudah tersimpan di komputer.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-print text-rose-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Quick Print & Print Preview:</strong> Melihat pratinjau halaman atau langsung mencetak tabel.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-arrow-down-a-z text-teal-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Sort Ascending / Descending:</strong> Pintasan instan mengurutkan kolom A–Z atau Z–A.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-spell-check text-emerald-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Spelling (F7):</strong> Mengecek kesalahan ejaan teks di dalam lembar kerja.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-envelope text-blue-600 mt-0.5 w-4 text-center"></i>
+                            <div><strong>Email:</strong> Mengirim langsung file Excel sebagai lampiran surel.</div>
+                        </div>
+                    </div>
+
+                    <!-- Bagian Antarmuka Penting Lainnya -->
+                    <div class="pt-2 border-t border-slate-200 text-[11px] text-slate-600 flex flex-wrap gap-2">
+                        <span class="bg-white px-2.5 py-1 rounded-lg border border-slate-200"><strong>Name Box:</strong> Menampilkan alamat sel aktif (misal: <code class="font-mono">B4</code>).</span>
+                        <span class="bg-white px-2.5 py-1 rounded-lg border border-slate-200"><strong>Formula Bar (<code class="font-mono">fx</code>):</strong> Menampilkan isi asli atau rumus di dalam sel.</span>
+                        <span class="bg-white px-2.5 py-1 rounded-lg border border-slate-200"><strong>Sheet Tabs:</strong> Berpindah antar lembar kerja (<code class="font-mono">Sheet1, Sheet2</code>).</span>
+                    </div>
+                </div>
+
+                <!-- Font Style & Alignment Lengkap + Playground Interaktif -->
+                <div class="bg-indigo-50/60 border border-indigo-200 p-4 rounded-2xl space-y-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-indigo-700 bg-indigo-200/70 px-2 py-0.5 rounded-md">Font Style & Alignment Lengkap</span>
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base mt-1">Gaya Huruf, Warna, Border & Perataan Sel</h3>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                            Pada tab <strong>Home</strong> (grup <em>Font</em> dan <em>Alignment</em>), tersedia berbagai alat untuk memperindah tabel agar mudah dibaca. Coba klik tombol-tombol di bawah ini untuk melihat efeknya secara langsung!
+                        </p>
+                    </div>
+
+                    <!-- Daftar Penjelasan Singkat -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] text-slate-700">
+                        <div class="bg-white p-3 rounded-xl border border-indigo-100 space-y-1">
+                            <span class="font-extrabold text-indigo-900 block">Grup Font (Gaya & Tampilan Teks):</span>
+                            <div>• <strong>Bold (<code class="font-mono">Ctrl+B</code>):</strong> Menebalkan teks (untuk judul/total).</div>
+                            <div>• <em>Italic (<code class="font-mono">Ctrl+I</code>):</em> Memiringkan teks (istilah asing/catatan).</div>
+                            <div>• <u>Underline (<code class="font-mono">Ctrl+U</code>):</u> Memberi garis bawah pada teks.</div>
+                            <div>• <strong>Font & Size:</strong> Mengganti jenis & ukuran huruf.</div>
+                            <div>• <strong>Fill & Font Color:</strong> Warna latar sel & warna huruf.</div>
+                            <div>• <strong>Borders:</strong> Menambahkan garis tepi kotak tabel.</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-100 space-y-1">
+                            <span class="font-extrabold text-indigo-900 block">Grup Alignment (Perataan & Posisi):</span>
+                            <div>• <strong>Horizontal:</strong> <em>Align Left</em> (Kiri), <em>Center</em> (Tengah), <em>Align Right</em> (Kanan).</div>
+                            <div>• <strong>Vertical:</strong> <em>Top Align</em> (Atas), <em>Middle Align</em> (Tengah), <em>Bottom Align</em> (Bawah).</div>
+                            <div>• <strong>Wrap Text:</strong> Membungkus teks panjang agar otomatis turun ke baris bawah di sel yang sama.</div>
+                            <div>• <strong>Merge & Center:</strong> Menggabungkan beberapa sel menjadi satu sel besar di tengah (untuk judul utama tabel).</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Ribbon Playground -->
+                    <div class="bg-white p-3.5 rounded-xl border border-indigo-200 space-y-3">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                            <!-- Font Controls -->
+                            <button onclick="toggleCellStyle('bold')" id="st-bold" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-black hover:bg-slate-100 transition" title="Bold (Ctrl+B)">B</button>
+                            <button onclick="toggleCellStyle('italic')" id="st-italic" class="px-2.5 py-1.5 rounded-lg border border-slate-300 italic font-serif font-bold hover:bg-slate-100 transition" title="Italic (Ctrl+I)">I</button>
+                            <button onclick="toggleCellStyle('underline')" id="st-underline" class="px-2.5 py-1.5 rounded-lg border border-slate-300 underline font-bold hover:bg-slate-100 transition" title="Underline (Ctrl+U)">U</button>
+                            <button onclick="toggleCellStyle('fill')" id="st-fill" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold hover:bg-slate-100 transition" title="Fill Color"><i class="fa-solid fa-fill-drip text-amber-500"></i> Fill</button>
+                            <button onclick="toggleCellStyle('color')" id="st-color" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold hover:bg-slate-100 transition" title="Font Color"><i class="fa-solid fa-font text-rose-600"></i> Warna</button>
+                            <button onclick="toggleCellStyle('border')" id="st-border" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold hover:bg-slate-100 transition" title="All Borders"><i class="fa-solid fa-border-all text-slate-700"></i> Border</button>
+                            <span class="text-slate-300 hidden sm:inline">|</span>
+                            <!-- Horizontal Align -->
+                            <button onclick="setCellHAlign('justify-start text-left')" id="ha-left" class="ha-btn px-2 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition" title="Align Left"><i class="fa-solid fa-align-left"></i></button>
+                            <button onclick="setCellHAlign('justify-center text-center')" id="ha-center" class="ha-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 transition" title="Center"><i class="fa-solid fa-align-center"></i></button>
+                            <button onclick="setCellHAlign('justify-end text-right')" id="ha-right" class="ha-btn px-2 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition" title="Align Right"><i class="fa-solid fa-align-right"></i></button>
+                            <!-- Vertical Align -->
+                            <button onclick="setCellVAlign('items-start')" id="va-top" class="va-btn px-2 py-1.5 rounded-lg border border-slate-300 text-[10px] font-bold hover:bg-slate-100 transition">Top</button>
+                            <button onclick="setCellVAlign('items-center')" id="va-mid" class="va-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 text-[10px] font-bold transition">Mid</button>
+                            <button onclick="setCellVAlign('items-end')" id="va-bot" class="va-btn px-2 py-1.5 rounded-lg border border-slate-300 text-[10px] font-bold hover:bg-slate-100 transition">Bot</button>
+                            <!-- Wrap Text -->
+                            <button onclick="toggleCellStyle('wrap')" id="st-wrap" class="px-2.5 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 text-[11px] font-bold transition">Wrap Text</button>
+                        </div>
+
+                        <!-- Kotak Sel Simulasi -->
+                        <div class="bg-slate-100 p-3 rounded-xl flex justify-center">
+                            <div id="style-demo-cell" class="w-56 h-24 bg-white p-2.5 flex items-center justify-center text-center text-xs text-slate-800 border border-dashed border-slate-300 overflow-hidden transition-all">
+                                Rekap Nilai Informatika Kelas VII
+                            </div>
+                        </div>
+                        <p id="style-demo-info" class="text-[11px] text-slate-500 text-center">Aktifkan tombol di atas untuk mempraktikkan kombinasi format judul tabel.</p>
+                    </div>
+                </div>
+
+                <!-- Simulator Format Cells -->
+                <div class="bg-excel-50/70 border border-excel-200 p-4 rounded-2xl space-y-3">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-excel-700 bg-excel-200/70 px-2 py-0.5 rounded-md">Simulator Format Cells (Number)</span>
+                        <h3 class="font-bold text-slate-800 text-sm mt-1">Lihat Pengaruh Format Sel pada Data!</h3>
+                        <p class="text-xs text-slate-600">Ketuk tombol format di bawah untuk melihat bagaimana Excel mengubah tampilan angka di dalam sel:</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <button onclick="setCellFormat('text')" id="fmt-text" class="fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-excel-600 text-white shadow-sm transition">
+                            Text (Kode 00125)
+                        </button>
+                        <button onclick="setCellFormat('currency')" id="fmt-currency" class="fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 transition">
+                            Currency (Rp)
+                        </button>
+                        <button onclick="setCellFormat('accounting')" id="fmt-accounting" class="fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 transition">
+                            Accounting (Rp Rapi)
+                        </button>
+                        <button onclick="setCellFormat('percent')" id="fmt-percent" class="fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 transition">
+                            Percentage (%)
+                        </button>
+                        <button onclick="setCellFormat('date')" id="fmt-date" class="fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 transition">
+                            Date (Tanggal)
+                        </button>
+                        <button onclick="setCellFormat('general')" id="fmt-general" class="fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 transition">
+                            General (Bawaan)
+                        </button>
+                    </div>
+
+                    <!-- Preview Sel Ala Excel -->
+                    <div id="format-preview" class="bg-white rounded-xl border border-excel-200 p-4 animate-fade-in">
+                        <!-- Diisi lewat JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 3: REFERENSI SEL ABSOLUT ($) & SEMI-ABSOLUT
+             ========================================== -->
+        <section id="bab2" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-rose-600 text-white font-black flex items-center justify-center shadow-md">3</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Referensi Sel Absolut (<code class="font-mono">$</code>)</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Saat menyalin (<em>copy-paste / drag</em>) rumus ke sel lain, alamat sel secara otomatis ikut bergeser. Agar sel acuan (seperti persentase komisi atau diskon) <strong>terkunci dan tidak bergeser</strong>, kita wajib menambahkan simbol dolar (<code class="font-mono font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded">$</code>).
+                </p>
+
+                <!-- 3 Jenis Referensi Sel -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <code class="font-mono font-bold text-slate-800 text-sm">A1</code>
+                        <span class="block font-bold text-slate-700 mt-1">Relatif</span>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Kolom dan baris bebas bergeser saat disalin.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+                        <code class="font-mono font-bold text-rose-700 text-sm">$A$1</code>
+                        <span class="block font-bold text-rose-900 mt-1">Absolut Mutlak</span>
+                        <p class="text-[11px] text-rose-700 mt-0.5">Mengunci <strong>Kolom A</strong> sekaligus <strong>Baris 1</strong>. Tidak akan bergeser sama sekali.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <code class="font-mono font-bold text-amber-800 text-sm">$A2 / B$1</code>
+                        <span class="block font-bold text-amber-900 mt-1">Semi-Absolut</span>
+                        <p class="text-[11px] text-amber-800 mt-0.5">Hanya mengunci kolom (<code class="font-mono">$A2</code>) atau baris (<code class="font-mono">B$1</code>). Contoh: tabel perkalian <code class="font-mono">=$A2*B$1</code>.</p>
+                    </div>
+                </div>
+
+                <!-- Simulator Copy-Paste Komisi Penjualan -->
+                <div class="bg-slate-900 text-white p-4 sm:p-5 rounded-2xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-amber-400"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Simulator Copy-Paste Rumus Komisi</span>
+                        <span class="text-[11px] bg-white/10 px-2.5 py-1 rounded-lg font-mono">Sel A1 (Komisi) = <strong class="text-emerald-300">10%</strong></span>
+                    </div>
+                    <p class="text-xs text-slate-300">Bandingkan hasil saat rumus di sel <strong>C2</strong> ditarik (<em>drag</em>) ke bawah ke sel <strong>C3</strong> dan <strong>C4</strong>:</p>
+
+                    <div class="flex gap-2">
+                        <button onclick="toggleAbsMode('relatif')" id="btn-abs-rel" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">
+                            Tanpa $ (=B2*A1)
+                        </button>
+                        <button onclick="toggleAbsMode('absolut')" id="btn-abs-lock" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 shadow transition">
+                            Pakai $ (=B2*$A$1)
+                        </button>
+                    </div>
+
+                    <!-- Tabel Simulasi -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-700">
+                        <table class="w-full text-xs text-left bg-slate-800">
+                            <thead class="bg-slate-950 text-slate-400 font-mono">
+                                <tr>
+                                    <th class="px-3 py-2">Baris</th>
+                                    <th class="px-3 py-2">Penjualan (Kolom B)</th>
+                                    <th class="px-3 py-2">Rumus di Kolom C</th>
+                                    <th class="px-3 py-2">Hasil Komisi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="abs-tbody" class="divide-y divide-slate-700 font-mono">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="abs-note" class="text-[11px] p-2.5 rounded-xl"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 4: FUNGSI LOGIKA IF TUNGGAL
+             ========================================== -->
+        <section id="bab3" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-sky-600 text-white font-black flex items-center justify-center shadow-md">4</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Fungsi Logika IF Tunggal</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Fungsi <code class="font-mono font-bold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">=IF()</code> digunakan untuk mengambil keputusan otomatis berdasarkan syarat tertentu (benar atau salah).
+                </p>
+
+                <!-- Kotak Sintaks -->
+                <div class="bg-slate-900 text-white p-4 rounded-2xl font-mono text-xs sm:text-sm overflow-x-auto">
+                    <span class="text-emerald-400">=IF</span>(<span class="text-amber-300">tes_logika</span>; <span class="text-sky-300">"hasil_jika_benar"</span>; <span class="text-rose-300">"hasil_jika_salah"</span>)
+                </div>
+
+                <!-- Aturan Wajib Diingat -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-amber-900">
+                        <strong>⚠️ Tanda Kutip (<code class="font-mono">"..."</code>):</strong> Wajib dipakai pada output berupa teks (contoh: <code class="font-mono">"LULUS"</code>, <code class="font-mono">"REMEDIAL"</code>).
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 p-3 rounded-xl text-sky-900">
+                        <strong>⚠️ Pemisah Argumen (<code class="font-mono">;</code>):</strong> Pada pengaturan Excel Indonesia, gunakan titik koma (<code class="font-mono">;</code>) untuk memisahkan syarat dan hasil.
+                    </div>
+                </div>
+
+                <!-- Simulator Interaktif IF Tunggal -->
+                <div class="bg-sky-50/70 border border-sky-200 p-4 rounded-2xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-sky-900"><i class="fa-solid fa-sliders text-sky-600 mr-1"></i> Simulator Rumus IF</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="setIfScenario('kkm')" id="if-sc-kkm" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-600 text-white transition">Kasus KKM (≥75)</button>
+                            <button onclick="setIfScenario('sales')" id="if-sc-sales" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-sky-800 transition">Target Jual (≥5 Juta)</button>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Input -->
+                    <div class="bg-white p-3.5 rounded-xl border border-sky-100 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <label for="if-range" id="if-label" class="font-bold text-slate-700">Nilai Siswa di Sel D5:</label>
+                            <span id="if-val-display" class="font-mono font-extrabold text-base text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg">80</span>
+                        </div>
+                        <input type="range" id="if-range" min="40" max="100" value="80" oninput="evaluateIf()" class="w-full accent-sky-600 cursor-pointer">
+                    </div>
+
+                    <!-- Evaluasi Formula & Output -->
+                    <div class="bg-slate-900 text-white p-3.5 rounded-xl space-y-2">
+                        <div class="text-[11px] text-slate-400">Formula di Excel:</div>
+                        <div id="if-formula-box" class="font-mono text-xs text-emerald-300 break-all"></div>
+                        <div class="pt-2 border-t border-slate-700 flex items-center justify-between">
+                            <span class="text-xs text-slate-300">Output Sel:</span>
+                            <span id="if-output-badge" class="px-3 py-1 rounded-lg font-extrabold text-xs"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengayaan Operator Perbandingan -->
+                <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl text-[11px] text-slate-600">
+                    <strong class="text-slate-800 block mb-1">💡 Wawasan Tambahan — Operator Perbandingan dalam Logika IF:</strong>
+                    <div class="flex flex-wrap gap-1.5 font-mono">
+                        <span class="bg-white px-2 py-0.5 rounded border">= (Sama dengan)</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">&gt; (Lebih besar)</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">&lt; (Lebih kecil)</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">&gt;= (Lebih besar/sama)</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">&lt;= (Lebih kecil/sama)</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">&lt;&gt; (Tidak sama dengan)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 5: FUNGSI STATISTIK BERSYARAT (SUMIF)
+             ========================================== -->
+        <section id="bab4" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-amber-500 text-white font-black flex items-center justify-center shadow-md">5</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Statistik Bersyarat (SUMIF)</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Jika <code class="font-mono bg-slate-100 px-1 rounded">SUM</code> menjumlahkan semua angka, maka <code class="font-mono font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">=SUMIF()</code> hanya menjumlahkan angka yang <strong>memenuhi satu kriteria tertentu</strong>.
+                </p>
+
+                <!-- Sintaks SUMIF -->
+                <div class="bg-slate-900 text-white p-4 rounded-2xl font-mono text-xs overflow-x-auto">
+                    <span class="text-emerald-400">=SUMIF</span>(<span class="text-amber-300">range_kriteria</span>; <span class="text-sky-300">"kriteria"</span>; <span class="text-pink-300">range_jumlah</span>)
+                </div>
+
+                <!-- Simulator SUMIF Interaktif -->
+                <div class="bg-amber-50/70 border border-amber-200 p-4 rounded-2xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-amber-900"><i class="fa-solid fa-table-list text-amber-600 mr-1"></i> Simulator Tabel SUMIF</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="runSumIf('L')" id="sumif-L" class="sumif-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white transition">Gender "L"</button>
+                            <button onclick="runSumIf('P')" id="sumif-P" class="sumif-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-amber-300 text-amber-900 transition">Gender "P"</button>
+                            <button onclick="runSumIf('VII A')" id="sumif-VII A" class="sumif-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-amber-300 text-amber-900 transition">Kelas "VII A"</button>
+                            <button onclick="runSumIf('VII B')" id="sumif-VII B" class="sumif-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-amber-300 text-amber-900 transition">Kelas "VII B"</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-amber-200">
+                        <table class="w-full text-xs text-left bg-white">
+                            <thead class="bg-slate-800 text-white font-mono">
+                                <tr>
+                                    <th class="px-3 py-2">Nama (A)</th>
+                                    <th class="px-3 py-2 text-center">L/P (B)</th>
+                                    <th class="px-3 py-2 text-center">Kelas (C)</th>
+                                    <th class="px-3 py-2 text-right">Nilai (D)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sumif-tbody" class="divide-y divide-slate-100">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bg-slate-900 text-white p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="font-mono text-xs text-emerald-300 break-all" id="sumif-formula"></div>
+                        <div class="text-xs font-bold bg-amber-500 text-slate-950 px-3 py-1.5 rounded-lg shrink-0 text-center">
+                            Total: <span id="sumif-total" class="text-sm font-black">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengayaan Kerabat SUMIF -->
+                <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl text-[11px] text-slate-600 space-y-1">
+                    <strong class="text-slate-800 block">💡 Wawasan Tambahan — Kerabat Fungsi Bersyarat:</strong>
+                    <div>• <code class="font-mono font-bold text-amber-700">=COUNTIF(range; "kriteria")</code> : Menghitung <strong>banyaknya sel</strong> yang memenuhi syarat (misal: jumlah siswa yang "LULUS").</div>
+                    <div>• <code class="font-mono font-bold text-amber-700">=AVERAGEIF(range_kriteria; "kriteria"; range_nilai)</code> : Menghitung <strong>rata-rata</strong> berdasarkan syarat tertentu.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 6: FUNGSI MANIPULASI TEKS (STRING)
+             ========================================== -->
+        <section id="bab5" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-pink-600 text-white font-black flex items-center justify-center shadow-md">6</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Fungsi Teks: LEFT, MID, RIGHT</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Digunakan untuk mengekstrak (mengambil) sebagian karakter dari sebuah teks, misalnya mengambil kode kota <code class="font-mono">SUB</code> atau tahun masuk <code class="font-mono">2026</code> dari NISN/kode barang.
+                </p>
+
+                <!-- 3 Kartu Fungsi Teks -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-pink-50 border border-pink-200">
+                        <code class="font-mono font-bold text-pink-700">=LEFT(teks; n)</code>
+                        <p class="text-[11px] text-slate-600 mt-1">Mengambil <strong>n</strong> karakter dari sebelah <strong>kiri</strong>.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+                        <code class="font-mono font-bold text-purple-700">=MID(teks; awal; n)</code>
+                        <p class="text-[11px] text-slate-600 mt-1">Mengambil <strong>n</strong> karakter mulai dari posisi <strong>awal</strong> di tengah.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <code class="font-mono font-bold text-indigo-700">=RIGHT(teks; n)</code>
+                        <p class="text-[11px] text-slate-600 mt-1">Mengambil <strong>n</strong> karakter dari sebelah <strong>kanan</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Lab Interaktif Manipulasi Teks -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 sm:p-5 rounded-2xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-pink-400"><i class="fa-solid fa-scissors mr-1"></i> Lab Ekstrak Teks Interaktif</span>
+                        <div class="flex flex-wrap gap-1">
+                            <button onclick="setSampleText('SUB-2026-01')" class="text-[10px] font-bold px-2 py-1 rounded bg-white/10 hover:bg-white/20 transition">SUB-2026-01</button>
+                            <button onclick="setSampleText('INDONESIA')" class="text-[10px] font-bold px-2 py-1 rounded bg-white/10 hover:bg-white/20 transition">INDONESIA</button>
+                            <button onclick="setSampleText('SUKOHARJO')" class="text-[10px] font-bold px-2 py-1 rounded bg-white/10 hover:bg-white/20 transition">SUKOHARJO</button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Kotak Karakter (Indeks 1, 2, 3...) -->
+                    <div class="overflow-x-auto pb-1">
+                        <div id="string-char-boxes" class="flex gap-1 min-w-max">
+                            <!-- Diisi JS -->
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Fungsi -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Pilih Fungsi:</label>
+                            <select id="str-func" onchange="updateStringLab()" class="w-full bg-slate-700 border border-slate-600 rounded-xl px-3 py-2 font-bold text-white focus:outline-none">
+                                <option value="LEFT">LEFT (Dari Kiri)</option>
+                                <option value="MID" selected>MID (Dari Tengah)</option>
+                                <option value="RIGHT">RIGHT (Dari Kanan)</option>
+                            </select>
+                        </div>
+                        <div id="str-start-wrap">
+                            <label class="text-[10px] text-slate-400 block mb-1">Mulai Huruf ke- (awal):</label>
+                            <input type="number" id="str-start" min="1" max="20" value="5" oninput="updateStringLab()" class="w-full bg-slate-700 border border-slate-600 rounded-xl px-3 py-2 font-bold text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Jumlah Karakter (n):</label>
+                            <input type="number" id="str-len" min="1" max="20" value="4" oninput="updateStringLab()" class="w-full bg-slate-700 border border-slate-600 rounded-xl px-3 py-2 font-bold text-white focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Output Formula & Hasil -->
+                    <div class="bg-slate-950/70 border border-slate-700 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div id="str-formula-out" class="font-mono text-xs text-emerald-300"></div>
+                        <div class="text-xs">
+                            Hasil: <span id="str-result-out" class="font-mono font-black text-sm bg-pink-500 text-white px-2.5 py-1 rounded-lg ml-1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengayaan Fungsi Teks Lainnya -->
+                <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl text-[11px] text-slate-600 space-y-1">
+                    <strong class="text-slate-800 block">💡 Wawasan Tambahan — Fungsi Teks Populer Lainnya:</strong>
+                    <div>• <code class="font-mono font-bold text-pink-700">=LEN(teks)</code> : Menghitung total jumlah karakter (termasuk spasi).</div>
+                    <div>• <code class="font-mono font-bold text-pink-700">=UPPER(teks)</code> / <code class="font-mono font-bold text-pink-700">=LOWER(teks)</code> : Mengubah semua huruf menjadi KAPITAL atau huruf kecil.</div>
+                    <div>• <code class="font-mono font-bold text-pink-700">=PROPER(teks)</code> : Membuat huruf awal setiap kata menjadi kapital (cocok untuk merapikan nama siswa).</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 7: PENGELOLAAN & VALIDASI DATA
+             ========================================== -->
+        <section id="bab6" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-indigo-600 text-white font-black flex items-center justify-center shadow-md">7</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Filter, Custom Sort & Validasi Data</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-6">
+                <!-- Penjelasan Filter & Custom Sort -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-indigo-50/70 border border-indigo-200 p-4 rounded-2xl">
+                        <h3 class="font-bold text-indigo-950 text-sm mb-1"><i class="fa-solid fa-filter text-indigo-600 mr-1"></i> Fitur Filter (Saring)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Menyaring dan <strong>menyembunyikan sementara</strong> baris yang tidak sesuai kriteria <strong>tanpa menghapus data asli</strong>. Bisa menggunakan multi-kriteria (misal: Kelas XII IPA 1 sekaligus Nilai ≥ 85).
+                        </p>
+                    </div>
+                    <div class="bg-purple-50/70 border border-purple-200 p-4 rounded-2xl">
+                        <h3 class="font-bold text-purple-950 text-sm mb-1"><i class="fa-solid fa-arrow-down-short-wide text-purple-600 mr-1"></i> Custom Sort (Add Level)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Mengurutkan data secara <strong>bertingkat</strong>. Misalnya: Level 1 urutkan berdasarkan <em>Status (Remidi dulu)</em>, lalu Level 2 urutkan dari <em>Nilai Terkecil</em>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Simulator Filter & Custom Sort -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3">
+                    <span class="text-xs font-extrabold text-slate-800 block">📊 Coba Filter Multi-Kriteria & Custom Sort:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="applyDataAction('all')" id="da-all" class="da-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white transition">Tampilkan Semua</button>
+                        <button onclick="applyDataAction('filter_multi')" id="da-filter_multi" class="da-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-slate-300 text-slate-700 transition">Filter: VII A & Nilai ≥ 85</button>
+                        <button onclick="applyDataAction('custom_sort')" id="da-custom_sort" class="da-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-slate-300 text-slate-700 transition">Custom Sort: Remidi → Nilai Kecil</button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-xs text-left bg-white">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="px-3 py-2">Nama Siswa</th>
+                                    <th class="px-3 py-2 text-center">Kelas</th>
+                                    <th class="px-3 py-2 text-center">Status</th>
+                                    <th class="px-3 py-2 text-right">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manage-tbody" class="divide-y divide-slate-100">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="manage-info" class="text-[11px] text-slate-500 italic"></p>
+                </div>
+
+                <!-- Simulator Data Validation -->
+                <div class="border-t border-slate-100 pt-5 space-y-3">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-excel-600"></i> Data Validation (Validasi Input)
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-1">
+                            Membatasi data yang boleh diketik pengguna agar tidak terjadi salah input (<em>typo</em>). Coba uji 2 aturan validasi yang sering dipakai di sekolah:
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Validasi 1: Text Length 10 Digit NISN -->
+                        <div class="bg-excel-50/60 border border-excel-200 p-4 rounded-2xl space-y-2.5">
+                            <span class="text-[10px] font-extrabold uppercase text-excel-700 bg-excel-200/70 px-2 py-0.5 rounded-md">Text Length = 10</span>
+                            <h4 class="font-bold text-slate-800 text-xs">Input NISN (Wajib Tepat 10 Digit)</h4>
+                            <div class="flex gap-1.5">
+                                <input type="text" id="val-nisn" placeholder="Contoh: 0091234567" class="w-full bg-white border border-excel-300 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-excel-500">
+                                <button onclick="checkNisnValidation()" class="px-3 py-2 bg-excel-600 hover:bg-excel-700 text-white text-xs font-bold rounded-xl shrink-0 transition">Cek</button>
+                            </div>
+                            <div id="val-nisn-msg" class="text-[11px] min-h-[18px]"></div>
+                        </div>
+
+                        <!-- Validasi 2: Whole Number 75-100 -->
+                        <div class="bg-sky-50/60 border border-sky-200 p-4 rounded-2xl space-y-2.5">
+                            <span class="text-[10px] font-extrabold uppercase text-sky-700 bg-sky-200/70 px-2 py-0.5 rounded-md">Whole Number (75–100)</span>
+                            <h4 class="font-bold text-slate-800 text-xs">Input Nilai Tuntas KKM (75 s.d 100)</h4>
+                            <div class="flex gap-1.5">
+                                <input type="number" id="val-nilai" placeholder="Ketik angka 75-100" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <button onclick="checkNilaiValidation()" class="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl shrink-0 transition">Cek</button>
+                            </div>
+                            <div id="val-nilai-msg" class="text-[11px] min-h-[18px]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             MINI KUIS INTERAKTIF EXCEL LANJUTAN
+             ========================================== -->
+        <section class="bg-gradient-to-br from-excel-900 to-slate-900 text-white p-6 rounded-3xl shadow-lg">
+            <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center gap-2 text-amber-400 text-xs font-extrabold uppercase tracking-wider">
+                    <i class="fa-solid fa-trophy"></i> Uji Kemampuan Excel
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Skor: <span id="quiz-score" class="text-amber-300">0</span> / 6</span>
+                    <button onclick="resetQuiz()" class="text-[11px] bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-full transition">Ulangi</button>
+                </div>
+            </div>
+            <h2 class="text-lg sm:text-xl font-black mb-2">Tantangan Formula & Fitur Lanjutan!</h2>
+            <p class="text-xs text-emerald-200 mb-4">Coba jawab 6 soal berikut yang diadaptasi langsung dari indikator ujian.</p>
+
+            <div id="quiz-container" class="space-y-4">
+                <!-- Diisi lewat JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 px-4 text-xs text-slate-500 border-t border-slate-200 mt-10 bg-white">
+        <p class="font-bold text-slate-700">Modul Interaktif Analisis Data (Spreadsheet) — Kelas VII</p>
+        <p class="mt-1">Format Sel • Referensi Absolut • IF • SUMIF • Fungsi Teks • Filter & Validasi</p>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT UNTUK SELURUH SIMULATOR EXCEL
+         ========================================== -->
+    <script>
+        // --- 0. KALKULATOR KAPASITAS PENYIMPANAN ---
+        function calcStorage() {
+            const sizeKB = parseFloat(document.getElementById('cap-size').value) || 0;
+            const count = parseFloat(document.getElementById('cap-count').value) || 0;
+            const totalKB = sizeKB * count;
+            const totalMB = totalKB / 1024;
+            const totalGB = totalMB / 1024;
+
+            let summary = `${totalKB.toLocaleString('id-ID')} KB`;
+            if (totalGB >= 1) {
+                summary += ` (≈ ${totalGB.toFixed(2)} GB)`;
+            } else if (totalMB >= 1) {
+                summary += ` (≈ ${totalMB.toFixed(1)} MB)`;
+            }
+            document.getElementById('cap-result').innerText = summary;
+        }
+
+        // --- 1A. PLAYGROUND FONT STYLE & ALIGNMENT ---
+        const cellStyleState = {
+            bold: false,
+            italic: false,
+            underline: false,
+            fill: false,
+            color: false,
+            border: false,
+            wrap: true,
+            hAlign: 'justify-center text-center',
+            vAlign: 'items-center'
+        };
+
+        function toggleCellStyle(prop) {
+            cellStyleState[prop] = !cellStyleState[prop];
+            renderStyleDemo();
+        }
+
+        function setCellHAlign(cls) {
+            cellStyleState.hAlign = cls;
+            document.querySelectorAll('.ha-btn').forEach(b => b.className = "ha-btn px-2 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition");
+            if (cls.includes('left')) document.getElementById('ha-left').className = "ha-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 transition";
+            else if (cls.includes('center')) document.getElementById('ha-center').className = "ha-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 transition";
+            else document.getElementById('ha-right').className = "ha-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 transition";
+            renderStyleDemo();
+        }
+
+        function setCellVAlign(cls) {
+            cellStyleState.vAlign = cls;
+            document.querySelectorAll('.va-btn').forEach(b => b.className = "va-btn px-2 py-1.5 rounded-lg border border-slate-300 text-[10px] font-bold hover:bg-slate-100 transition");
+            if (cls === 'items-start') document.getElementById('va-top').className = "va-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 text-[10px] font-bold transition";
+            else if (cls === 'items-center') document.getElementById('va-mid').className = "va-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 text-[10px] font-bold transition";
+            else document.getElementById('va-bot').className = "va-btn px-2 py-1.5 rounded-lg border border-indigo-500 bg-indigo-100 text-indigo-800 text-[10px] font-bold transition";
+            renderStyleDemo();
+        }
+
+        function renderStyleDemo() {
+            const cell = document.getElementById('style-demo-cell');
+            const activeStyle = "border-indigo-500 bg-indigo-100 text-indigo-800";
+            const inactiveStyle = "border-slate-300 hover:bg-slate-100";
+
+            ['bold', 'italic', 'underline', 'fill', 'color', 'border', 'wrap'].forEach(k => {
+                const btn = document.getElementById(`st-${k}`);
+                if (!btn) return;
+                if (cellStyleState[k]) {
+                    btn.classList.add('border-indigo-500', 'bg-indigo-100', 'text-indigo-800');
+                    btn.classList.remove('border-slate-300');
+                } else {
+                    btn.classList.remove('border-indigo-500', 'bg-indigo-100', 'text-indigo-800');
+                    btn.classList.add('border-slate-300');
+                }
+            });
+
+            cell.className = [
+                "w-56 h-24 p-2.5 flex text-xs overflow-hidden transition-all",
+                cellStyleState.hAlign,
+                cellStyleState.vAlign,
+                cellStyleState.bold ? "font-extrabold" : "font-normal",
+                cellStyleState.italic ? "italic" : "",
+                cellStyleState.underline ? "underline" : "",
+                cellStyleState.fill ? "bg-amber-100" : "bg-white",
+                cellStyleState.color ? "text-rose-700" : "text-slate-800",
+                cellStyleState.border ? "border-2 border-slate-900 shadow-sm" : "border border-dashed border-slate-300",
+                cellStyleState.wrap ? "whitespace-normal" : "whitespace-nowrap"
+            ].join(' ');
+        }
+
+        // --- 1B. SIMULATOR FORMAT CELLS ---
+        const formatConfigs = {
+            text: {
+                input: "00125",
+                output: "00125",
+                align: "text-left",
+                badge: "Format: Text",
+                desc: "Mengubah data menjadi teks sehingga angka <strong>0 di depan kode barang ('00125') tetap tampil</strong> dan tidak otomatis dihapus Excel."
+            },
+            currency: {
+                input: "2500000",
+                output: "Rp2.500.000",
+                align: "text-right",
+                badge: "Format: Currency",
+                desc: "Menambahkan simbol mata uang <strong>Rp</strong> menempel langsung di sebelah angka beserta pemisah ribuan."
+            },
+            accounting: {
+                input: "2500000",
+                output: "<span class='float-left'>Rp</span> 2.500.000,00",
+                align: "text-right",
+                badge: "Format: Accounting",
+                desc: "Mirip Currency, tetapi simbol <strong>Rp rata kiri</strong> dan angka <strong>rata kanan</strong> sehingga kolom laporan keuangan tampak jauh lebih rapi."
+            },
+            percent: {
+                input: "0,15",
+                output: "15%",
+                align: "text-right",
+                badge: "Format: Percentage",
+                desc: "Mengalikan nilai desimal dengan 100 dan menambahkan simbol persen (<strong>%</strong>) untuk komisi atau diskon."
+            },
+            date: {
+                input: "17/08/2026",
+                output: "17 Agustus 2026",
+                align: "text-right",
+                badge: "Format: Long Date",
+                desc: "Mengubah penulisan tanggal singkat menjadi format tanggal panjang yang rapi dan dapat dihitung selisih harinya."
+            },
+            general: {
+                input: "00125",
+                output: "125",
+                align: "text-right",
+                badge: "Format: General (Bawaan)",
+                desc: "Pada format bawaan, Excel menganggap '00125' sebagai angka biasa sehingga <strong>angka 0 di depan langsung hilang</strong> menjadi 125."
+            }
+        };
+
+        function setCellFormat(key) {
+            // Reset semua tombol format
+            document.querySelectorAll('.fmt-btn').forEach(btn => {
+                btn.className = "fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 transition";
+            });
+            const activeBtn = document.getElementById(`fmt-${key}`);
+            if (activeBtn) {
+                activeBtn.className = "fmt-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-excel-600 text-white shadow-sm transition";
+            }
+
+            const cfg = formatConfigs[key];
+            const preview = document.getElementById('format-preview');
+            preview.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-bold text-slate-500">Data Asli Diketik: <code class="font-mono bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded">${cfg.input}</code></span>
+                    <span class="text-[10px] font-extrabold bg-excel-100 text-excel-800 px-2 py-0.5 rounded-md">${cfg.badge}</span>
+                </div>
+                <div class="border-2 border-excel-500 rounded-lg overflow-hidden mb-3">
+                    <div class="bg-slate-100 text-[10px] font-mono text-slate-500 px-2.5 py-1 border-b border-slate-200 flex justify-between">
+                        <span>Sel B2</span>
+                        <span>fx = ${cfg.input}</span>
+                    </div>
+                    <div class="p-3 bg-white font-mono text-base font-bold text-slate-900 ${cfg.align} overflow-hidden">
+                        ${cfg.output}
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">${cfg.desc}</p>
+            `;
+        }
+
+        // --- 2. SIMULATOR REFERENSI SEL ABSOLUT ($) ---
+        const salesRows = [
+            { row: 2, sales: 1000000 },
+            { row: 3, sales: 2000000 },
+            { row: 4, sales: 1500000 }
+        ];
+
+        function toggleAbsMode(mode) {
+            const btnRel = document.getElementById('btn-abs-rel');
+            const btnLock = document.getElementById('btn-abs-lock');
+            const tbody = document.getElementById('abs-tbody');
+            const note = document.getElementById('abs-note');
+
+            if (mode === 'relatif') {
+                btnRel.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-rose-500 text-white shadow transition";
+                btnLock.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition";
+
+                tbody.innerHTML = salesRows.map((item, idx) => {
+                    const refCell = `A${idx + 1}`;
+                    const isFirst = idx === 0;
+                    const res = isFirst ? `Rp${(item.sales * 0.1).toLocaleString('id-ID')}` : `<span class="text-rose-400 font-bold">Rp0 / #VALUE!</span>`;
+                    return `
+                        <tr>
+                            <td class="px-3 py-2 text-slate-400">Baris ${item.row}</td>
+                            <td class="px-3 py-2">Rp${item.sales.toLocaleString('id-ID')}</td>
+                            <td class="px-3 py-2 ${isFirst ? 'text-emerald-300' : 'text-rose-400'}">=B${item.row}*${refCell}</td>
+                            <td class="px-3 py-2">${res}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                note.className = "text-[11px] p-2.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200";
+                note.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Gagal!</strong> Karena tanpa tanda <code>$</code>, sel <code>A1</code> ikut bergeser ke <code>A2</code> dan <code>A3</code> (sel kosong/teks) saat rumus ditarik ke bawah.`;
+            } else {
+                btnLock.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 shadow transition";
+                btnRel.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition";
+
+                tbody.innerHTML = salesRows.map(item => `
+                    <tr>
+                        <td class="px-3 py-2 text-slate-400">Baris ${item.row}</td>
+                        <td class="px-3 py-2">Rp${item.sales.toLocaleString('id-ID')}</td>
+                        <td class="px-3 py-2 text-emerald-300">=B${item.row}*$A$1</td>
+                        <td class="px-3 py-2 font-bold text-emerald-300">Rp${(item.sales * 0.1).toLocaleString('id-ID')}</td>
+                    </tr>
+                `).join('');
+
+                note.className = "text-[11px] p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200";
+                note.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Berhasil!</strong> Tanda <code>$A$1</code> mengunci sel persentase komisi 10% sehingga semua baris menghitung dengan akurat.`;
+            }
+        }
+
+        // --- 3. SIMULATOR FUNGSI LOGIKA IF TUNGGAL ---
+        let currentIfScenario = 'kkm';
+
+        function setIfScenario(sc) {
+            currentIfScenario = sc;
+            const btnKkm = document.getElementById('if-sc-kkm');
+            const btnSales = document.getElementById('if-sc-sales');
+            const range = document.getElementById('if-range');
+            const label = document.getElementById('if-label');
+
+            if (sc === 'kkm') {
+                btnKkm.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-600 text-white transition";
+                btnSales.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-sky-800 transition";
+                label.innerText = "Nilai Siswa di Sel D5:";
+                range.min = 40;
+                range.max = 100;
+                range.step = 1;
+                range.value = 80;
+            } else {
+                btnSales.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-600 text-white transition";
+                btnKkm.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-sky-800 transition";
+                label.innerText = "Total Penjualan di Sel B2 (Rp):";
+                range.min = 1000000;
+                range.max = 8000000;
+                range.step = 500000;
+                range.value = 5500000;
+            }
+            evaluateIf();
+        }
+
+        function evaluateIf() {
+            const val = parseInt(document.getElementById('if-range').value);
+            const display = document.getElementById('if-val-display');
+            const formulaBox = document.getElementById('if-formula-box');
+            const badge = document.getElementById('if-output-badge');
+
+            if (currentIfScenario === 'kkm') {
+                display.innerText = val;
+                formulaBox.innerText = `=IF(D5>=75; "LULUS"; "TIDAK LULUS")`;
+                if (val >= 75) {
+                    badge.className = "px-3 py-1 rounded-lg font-extrabold text-xs bg-emerald-500 text-slate-950";
+                    badge.innerText = "LULUS";
+                } else {
+                    badge.className = "px-3 py-1 rounded-lg font-extrabold text-xs bg-rose-500 text-white";
+                    badge.innerText = "TIDAK LULUS";
+                }
+            } else {
+                display.innerText = `Rp${val.toLocaleString('id-ID')}`;
+                formulaBox.innerText = `=IF(B2>=5000000; "TARGET TERCAPAI"; "BELUM TERCAPAI")`;
+                if (val >= 5000000) {
+                    badge.className = "px-3 py-1 rounded-lg font-extrabold text-xs bg-emerald-500 text-slate-950";
+                    badge.innerText = "TARGET TERCAPAI";
+                } else {
+                    badge.className = "px-3 py-1 rounded-lg font-extrabold text-xs bg-rose-500 text-white";
+                    badge.innerText = "BELUM TERCAPAI";
+                }
+            }
+        }
+
+        // --- 4. SIMULATOR SUMIF ---
+        const sumifData = [
+            { nama: "Andi", gender: "L", kelas: "VII A", nilai: 85 },
+            { nama: "Bela", gender: "P", kelas: "VII A", nilai: 90 },
+            { nama: "Ciko", gender: "L", kelas: "VII B", nilai: 75 },
+            { nama: "Dina", gender: "P", kelas: "VII B", nilai: 80 },
+            { nama: "Eko", gender: "L", kelas: "VII A", nilai: 95 }
+        ];
+
+        function runSumIf(criteria) {
+            document.querySelectorAll('.sumif-btn').forEach(btn => {
+                btn.className = "sumif-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-amber-300 text-amber-900 transition";
+            });
+            const active = document.getElementById(`sumif-${criteria}`);
+            if (active) {
+                active.className = "sumif-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white transition";
+            }
+
+            const isGender = criteria === 'L' || criteria === 'P';
+            const rangeKriteria = isGender ? "B2:B6" : "C2:C6";
+            let total = 0;
+
+            const tbody = document.getElementById('sumif-tbody');
+            tbody.innerHTML = sumifData.map(row => {
+                const match = isGender ? row.gender === criteria : row.kelas === criteria;
+                if (match) total += row.nilai;
+                return `
+                    <tr class="${match ? 'bg-amber-100/80 font-bold text-slate-900' : 'text-slate-400'}">
+                        <td class="px-3 py-2">${row.nama}</td>
+                        <td class="px-3 py-2 text-center">${row.gender}</td>
+                        <td class="px-3 py-2 text-center">${row.kelas}</td>
+                        <td class="px-3 py-2 text-right font-mono">${row.nilai} ${match ? '✅' : ''}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('sumif-formula').innerText = `=SUMIF(${rangeKriteria}; "${criteria}"; D2:D6)`;
+            document.getElementById('sumif-total').innerText = total;
+        }
+
+        // --- 5. LAB EKSTRAK TEKS (LEFT, MID, RIGHT) ---
+        let currentLabText = "SUB-2026-01";
+
+        function setSampleText(txt) {
+            currentLabText = txt;
+            updateStringLab();
+        }
+
+        function updateStringLab() {
+            const func = document.getElementById('str-func').value;
+            const startWrap = document.getElementById('str-start-wrap');
+            const startInput = document.getElementById('str-start');
+            const lenInput = document.getElementById('str-len');
+
+            let start = Math.max(1, parseInt(startInput.value) || 1);
+            let len = Math.max(1, parseInt(lenInput.value) || 1);
+            const totalChars = currentLabText.length;
+
+            // Tampilkan/sembunyikan input posisi awal khusus MID
+            if (func === 'MID') {
+                startWrap.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                startWrap.classList.add('opacity-40', 'pointer-events-none');
+            }
+
+            let highlightIndices = new Set();
+            let extracted = "";
+            let formulaStr = "";
+
+            if (func === 'LEFT') {
+                extracted = currentLabText.substring(0, len);
+                for (let i = 0; i < Math.min(len, totalChars); i++) highlightIndices.add(i);
+                formulaStr = `=LEFT("${currentLabText}"; ${len})`;
+            } else if (func === 'RIGHT') {
+                const fromIdx = Math.max(0, totalChars - len);
+                extracted = currentLabText.substring(fromIdx);
+                for (let i = fromIdx; i < totalChars; i++) highlightIndices.add(i);
+                formulaStr = `=RIGHT("${currentLabText}"; ${len})`;
+            } else {
+                const startIdx = start - 1;
+                extracted = currentLabText.substring(startIdx, startIdx + len);
+                for (let i = startIdx; i < Math.min(startIdx + len, totalChars); i++) highlightIndices.add(i);
+                formulaStr = `=MID("${currentLabText}"; ${start}; ${len})`;
+            }
+
+            // Render kotak karakter berindeks 1..N
+            const boxes = document.getElementById('string-char-boxes');
+            boxes.innerHTML = currentLabText.split('').map((ch, idx) => {
+                const isHit = highlightIndices.has(idx);
+                return `
+                    <div class="flex flex-col items-center">
+                        <span class="text-[9px] font-mono ${isHit ? 'text-pink-400 font-bold' : 'text-slate-500'}">${idx + 1}</span>
+                        <div class="w-8 h-9 rounded-lg flex items-center justify-center font-mono font-black text-sm border transition ${isHit ? 'bg-pink-500 text-white border-pink-300 scale-105 shadow' : 'bg-slate-700/70 text-slate-300 border-slate-600'}">
+                            ${ch}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('str-formula-out').innerText = formulaStr;
+            document.getElementById('str-result-out').innerText = extracted || "(kosong)";
+        }
+
+        // --- 6. SIMULATOR FILTER, CUSTOM SORT & DATA VALIDATION ---
+        const studentManageData = [
+            { nama: "Raka", kelas: "VII A", status: "Lulus", nilai: 92 },
+            { nama: "Sinta", kelas: "VII B", status: "Remidi", nilai: 65 },
+            { nama: "Budi", kelas: "VII A", status: "Remidi", nilai: 60 },
+            { nama: "Nadia", kelas: "VII A", status: "Lulus", nilai: 88 },
+            { nama: "Doni", kelas: "VII B", status: "Lulus", nilai: 90 },
+            { nama: "Fajar", kelas: "VII A", status: "Lulus", nilai: 78 }
+        ];
+
+        function applyDataAction(action) {
+            document.querySelectorAll('.da-btn').forEach(btn => {
+                btn.className = "da-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-slate-300 text-slate-700 transition";
+            });
+            const active = document.getElementById(`da-${action}`);
+            if (active) {
+                active.className = "da-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white transition";
+            }
+
+            let rows = [...studentManageData];
+            let info = "Menampilkan seluruh 6 data siswa asli.";
+
+            if (action === 'filter_multi') {
+                rows = rows.filter(r => r.kelas === "VII A" && r.nilai >= 85);
+                info = "Filter Multi-Kriteria aktif: hanya baris Kelas VII A dengan Nilai ≥ 85 yang tampil (4 baris lain disembunyikan, tidak dihapus).";
+            } else if (action === 'custom_sort') {
+                rows.sort((a, b) => {
+                    if (a.status !== b.status) return a.status === "Remidi" ? -1 : 1;
+                    return a.nilai - b.nilai;
+                });
+                info = "Custom Sort aktif: Level 1 Status 'Remidi' di atas, lalu Level 2 diurutkan dari Nilai terkecil ke terbesar.";
+            }
+
+            const tbody = document.getElementById('manage-tbody');
+            tbody.innerHTML = rows.map(r => `
+                <tr>
+                    <td class="px-3 py-2 font-bold text-slate-800">${r.nama}</td>
+                    <td class="px-3 py-2 text-center">${r.kelas}</td>
+                    <td class="px-3 py-2 text-center">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Remidi' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${r.status}</span>
+                    </td>
+                    <td class="px-3 py-2 text-right font-mono font-bold">${r.nilai}</td>
+                </tr>
+            `).join('');
+            document.getElementById('manage-info').innerText = info;
+        }
+
+        function checkNisnValidation() {
+            const val = document.getElementById('val-nisn').value.trim();
+            const msg = document.getElementById('val-nisn-msg');
+            if (/^\d{10}$/.test(val)) {
+                msg.className = "text-[11px] font-bold text-emerald-700";
+                msg.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Valid! NISN tepat 10 digit angka.`;
+            } else {
+                msg.className = "text-[11px] font-bold text-rose-600";
+                msg.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Ditolak Excel! Panjang saat ini ${val.length} karakter (wajib 10 digit angka).`;
+            }
+        }
+
+        function checkNilaiValidation() {
+            const raw = document.getElementById('val-nilai').value;
+            const val = Number(raw);
+            const msg = document.getElementById('val-nilai-msg');
+            if (raw !== "" && Number.isInteger(val) && val >= 75 && val <= 100) {
+                msg.className = "text-[11px] font-bold text-emerald-700";
+                msg.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Valid! Nilai ${val} berada dalam rentang 75–100.`;
+            } else {
+                msg.className = "text-[11px] font-bold text-rose-600";
+                msg.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Ditolak Excel! Nilai harus bilangan bulat antara 75 sampai 100.`;
+            }
+        }
+
+        // --- 7. MINI KUIS INTERAKTIF (6 SOAL) ---
+        const excelQuizData = [
+            {
+                q: "1. Agar kode barang '00125' tetap menampilkan angka nol di depannya, Format Cells yang wajib dipilih adalah...",
+                options: ["General", "Text", "Currency"],
+                correct: 1,
+                feedback: "Benar! Format Text menjaga angka 0 di depan agar tidak dihapus otomatis oleh Excel."
+            },
+            {
+                q: "2. Rumus komisi =B2*$A$1 disalin ke baris B3. Tanda $ pada $A$1 berfungsi untuk...",
+                options: ["Mengubah angka menjadi Dollar", "Mengunci sel A1 agar tidak bergeser", "Menghapus isi sel A1"],
+                correct: 1,
+                feedback: "Tepat! Referensi absolut ($A$1) mengunci kolom A dan baris 1 agar tetap mengacu ke sel yang sama."
+            },
+            {
+                q: "3. Jika sel D5 bernilai 70, hasil dari rumus =IF(D5>=75; \"LULUS\"; \"REMEDIAL\") adalah...",
+                options: ["LULUS", "REMEDIAL", "70"],
+                correct: 1,
+                feedback: "Benar! Karena 70 tidak >= 75 (False), maka Excel menampilkan argumen kedua yaitu REMEDIAL."
+            },
+            {
+                q: "4. Untuk menjumlahkan total nilai khusus siswa perempuan ('P') saja, fungsi yang tepat adalah...",
+                options: ["=SUM()", "=SUMIF()", "=COUNT()"],
+                correct: 1,
+                feedback: "Tepat sekali! =SUMIF() menjumlahkan data numerik berdasarkan satu syarat/kriteria."
+            },
+            {
+                q: "5. Hasil dari formula teks =MID(\"SUKOHARJO\"; 5; 5) adalah...",
+                options: ["SUKOH", "HARJO", "KOHAR"],
+                correct: 1,
+                feedback: "Hebat! Huruf ke-5 dari S-U-K-O-H-A-R-J-O adalah 'H', lalu diambil 5 karakter menjadi HARJO."
+            },
+            {
+                q: "6. Fitur Excel untuk membatasi agar pengguna hanya bisa mengetik tepat 10 digit NISN adalah...",
+                options: ["Filter", "Data Validation (Text length)", "Custom Sort"],
+                correct: 1,
+                feedback: "Sempurna! Data Validation dengan aturan Text length = 10 mencegah kesalahan panjang input NISN."
+            }
+        ];
+
+        let quizResults = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = excelQuizData.map((item, qIdx) => `
+                <div class="bg-white/10 border border-white/15 p-4 rounded-2xl">
+                    <p class="text-xs sm:text-sm font-bold text-white mb-3">${item.q}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkQuiz(${qIdx}, ${oIdx})" id="q-${qIdx}-${oIdx}" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-fb-${qIdx}" class="hidden mt-2.5 text-xs p-2.5 rounded-xl"></div>
+                </div>
+            `).join('');
+            updateQuizScore();
+        }
+
+        function checkQuiz(qIdx, oIdx) {
+            const item = excelQuizData[qIdx];
+            const fbBox = document.getElementById(`q-fb-${qIdx}`);
+            fbBox.classList.remove('hidden');
+
+            if (oIdx === item.correct) {
+                quizResults[qIdx] = true;
+                fbBox.className = "mt-2.5 text-xs p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 font-medium";
+                fbBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> ${item.feedback}`;
+            } else {
+                if (quizResults[qIdx] !== true) quizResults[qIdx] = false;
+                fbBox.className = "mt-2.5 text-xs p-2.5 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 font-medium";
+                fbBox.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1"></i> Kurang tepat, coba pilih jawaban lainnya!`;
+            }
+            updateQuizScore();
+        }
+
+        function updateQuizScore() {
+            const correctCount = Object.values(quizResults).filter(v => v === true).length;
+            const scoreEl = document.getElementById('quiz-score');
+            if (scoreEl) scoreEl.innerText = correctCount;
+        }
+
+        function resetQuiz() {
+            quizResults = {};
+            renderQuiz();
+        }
+
+        // Inisialisasi seluruh simulator saat halaman dimuat
+        window.onload = function() {
+            calcStorage();
+            renderStyleDemo();
+            setCellFormat('text');
+            toggleAbsMode('absolut');
+            setIfScenario('kkm');
+            runSumIf('L');
+            updateStringLab();
+            applyDataAction('all');
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
