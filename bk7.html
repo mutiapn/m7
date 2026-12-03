@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berpikir Komputasional Interaktif - Informatika Kelas 7</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        accent: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Menyembunyikan scrollbar pada menu navigasi horizontal mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Pola titik-titik halus di latar belakang */
+        .bg-dots {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Animasi muncul halus */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 bg-dots text-slate-800 antialiased selection:bg-primary-100 selection:text-primary-900">
+
+    <!-- ==========================================
+         STICKY HEADER & MOBILE-FIRST NAVIGATION
+         ========================================== -->
+    <header class="bg-gradient-to-r from-primary-700 via-indigo-600 to-purple-700 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-3xl mx-auto px-4 pt-4 pb-3">
+            <!-- Judul Utama -->
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm border border-white/20">
+                        <i class="fa-solid fa-brain text-xl text-yellow-300"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full text-indigo-100">Informatika Kelas 7</span>
+                        <h1 class="text-lg sm:text-2xl font-black tracking-tight leading-tight mt-0.5">Berpikir Komputasional</h1>
+                    </div>
+                </div>
+                <!-- Progress Indicator Sederhana -->
+                <div class="text-right hidden sm:block">
+                    <span class="text-xs text-indigo-200 block">Modul Interaktif</span>
+                    <span class="text-sm font-bold text-white">Kurikulum Merdeka</span>
+                </div>
+            </div>
+
+            <!-- Navigasi Bab (Horizontal Scroll di Layar HP) -->
+            <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Menu Bab">
+                <a href="#bab1" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-lightbulb text-yellow-300"></i> 1. Konsep & 4 Pilar
+                </a>
+                <a href="#bab2" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-code-branch text-pink-300"></i> 2. Logika & Pola
+                </a>
+                <a href="#bab3" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-stopwatch text-emerald-300"></i> 3. Efisiensi Waktu
+                </a>
+                <a href="#bab4" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-layer-group text-amber-300"></i> 4. Struktur Data
+                </a>
+                <a href="#bab5" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 active:bg-white/30 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border border-white/10">
+                    <i class="fa-solid fa-table text-sky-300"></i> 5. Pemodelan Data
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         KONTEN UTAMA (SINGLE COLUMN MOBILE-FIRST)
+         ========================================== -->
+    <main class="max-w-3xl mx-auto px-4 py-6 space-y-10">
+
+        <!-- Intro Card -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 mb-2">👋 Selamat Datang di Kelas Digital!</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                <strong>Berpikir Komputasional (BK)</strong> bukan berarti kita harus berpikir seperti mesin, melainkan cara berpikir untuk memecahkan masalah sehari-hari secara <strong>terstruktur, logis, efektif, dan efisien</strong>. Yuk, pelajari materinya dan coba langsung simulator interaktif di bawah ini!
+            </p>
+        </div>
+
+        <!-- ==========================================
+             BAB 1: KONSEP DASAR & 4 PILAR UTAMA
+             ========================================== -->
+        <section id="bab1" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-primary-600 text-white font-black flex items-center justify-center shadow-md">1</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Konsep Dasar & 4 Pilar Utama</h2>
+            </div>
+
+            <!-- Perbandingan Komputasi vs Non-Komputasi -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced text-primary-500"></i> Cara Komputasional vs Non-Komputasional
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700 bg-emerald-200/60 px-2 py-0.5 rounded-md">Komputasional (Terstruktur)</span>
+                        <p class="text-slate-700 mt-2 text-xs leading-relaxed">
+                            Menggunakan alur langkah yang pasti, berurutan, dan logis. <br>
+                            <strong>Contoh:</strong> Kasir toko roti memakai <em>nomor antrean</em>. Siapa datang duluan, dilayani duluan dengan tertib.
+                        </p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 p-4 rounded-2xl">
+                        <span class="text-xs font-extrabold uppercase text-rose-700 bg-rose-200/60 px-2 py-0.5 rounded-md">Non-Komputasional (Acak)</span>
+                        <p class="text-slate-700 mt-2 text-xs leading-relaxed">
+                            Bersifat spontan, acak, atau mengandalkan perasaan/insting. <br>
+                            <strong>Contoh:</strong> Pembeli di kasir berebutan memesan tanpa antrean sehingga memicu kebingungan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Pilar Interaktif (Tab Selector) -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200">
+                <h3 class="font-bold text-slate-800 text-base mb-1">Eksplorasi 4 Pilar Berpikir Komputasional</h3>
+                <p class="text-xs text-slate-500 mb-4">Ketuk masing-masing pilar di bawah ini untuk melihat penjelasan dan contoh nyatanya:</p>
+
+                <!-- Tombol Pilar (2x2 Grid di HP) -->
+                <div class="grid grid-cols-2 gap-2.5 mb-4">
+                    <button onclick="selectPillar('dekomposisi')" id="btn-dekomposisi" class="pilar-btn p-3 rounded-2xl border-2 border-primary-500 bg-primary-50 text-left transition">
+                        <div class="flex items-center gap-2 font-bold text-sm text-primary-900">
+                            <i class="fa-solid fa-puzzle-piece text-rose-500"></i> 1. Dekomposisi
+                        </div>
+                        <span class="text-[11px] text-primary-700 block mt-0.5">Memecah masalah</span>
+                    </button>
+                    <button onclick="selectPillar('pola')" id="btn-pola" class="pilar-btn p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-left transition">
+                        <div class="flex items-center gap-2 font-bold text-sm text-slate-800">
+                            <i class="fa-solid fa-shapes text-amber-500"></i> 2. Pengenalan Pola
+                        </div>
+                        <span class="text-[11px] text-slate-500 block mt-0.5">Mencari kesamaan</span>
+                    </button>
+                    <button onclick="selectPillar('abstraksi')" id="btn-abstraksi" class="pilar-btn p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-left transition">
+                        <div class="flex items-center gap-2 font-bold text-sm text-slate-800">
+                            <i class="fa-solid fa-filter text-sky-500"></i> 3. Abstraksi
+                        </div>
+                        <span class="text-[11px] text-slate-500 block mt-0.5">Fokus hal penting</span>
+                    </button>
+                    <button onclick="selectPillar('algoritma')" id="btn-algoritma" class="pilar-btn p-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-left transition">
+                        <div class="flex items-center gap-2 font-bold text-sm text-slate-800">
+                            <i class="fa-solid fa-list-ol text-emerald-500"></i> 4. Algoritma
+                        </div>
+                        <span class="text-[11px] text-slate-500 block mt-0.5">Langkah sistematis</span>
+                    </button>
+                </div>
+
+                <!-- Konten Detail Pilar (Dinamis) -->
+                <div id="pillar-content" class="bg-slate-50 border border-slate-200 p-4 rounded-2xl animate-fade-in">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+
+            <!-- Manfaat BK & Simulator Debugging Alur Kerja -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-bug-slash text-rose-500"></i> Debugging Alur Kerja & Ketergantungan Langkah
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Dalam sebuah algoritma (seperti mencuci piring, merapikan kasur, atau mencuci tangan), terdapat <strong>ketergantungan antar-langkah</strong>. Jika urutannya terbalik, terjadi kesalahan alur (<em>bug</em>) yang harus diperbaiki (<em>debugging</em>).
+                    </p>
+                </div>
+
+                <!-- Simulator Urutkan Langkah Cuci Tangan -->
+                <div class="bg-indigo-50/70 border border-indigo-200 p-4 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold text-indigo-900"><i class="fa-solid fa-hands-bubbles text-indigo-600 mr-1"></i> Latihan Debugging: Cuci Tangan Sehat</span>
+                        <button onclick="resetDebugSteps()" class="text-[11px] font-bold text-indigo-600 hover:underline">Ulangi</button>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mb-3">Ketuk langkah-langkah acak di bawah ini secara <strong>berurutan dari awal sampai akhir</strong>!</p>
+
+                    <!-- Area Pilihan Langkah -->
+                    <div id="debug-options" class="flex flex-wrap gap-2 mb-3">
+                        <!-- Diisi oleh JS -->
+                    </div>
+
+                    <!-- Hasil Urutan Siswa -->
+                    <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block mb-1.5">Urutan Pilihanmu:</span>
+                        <div id="debug-selected" class="flex flex-wrap gap-1.5 min-h-[28px] items-center text-xs">
+                            <span class="text-slate-400 italic text-[11px]">Belum ada langkah dipilih...</span>
+                        </div>
+                    </div>
+                    <div id="debug-feedback" class="hidden mt-2.5 text-xs p-2.5 rounded-xl font-medium"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 2: LOGIKA PERULANGAN, PERCABANGAN & POLA
+             ========================================== -->
+        <section id="bab2" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-pink-600 text-white font-black flex items-center justify-center shadow-md">2</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Logika Percabangan, Perulangan & Pola</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Percabangan -->
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                        <h3 class="font-bold text-indigo-950 text-sm mb-1.5 flex items-center gap-2">
+                            <i class="fa-solid fa-signs-post text-indigo-600"></i> Logika Percabangan (IF-THEN)
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                            Mengambil keputusan berdasarkan syarat tertentu.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-xl text-xs border border-indigo-100 text-slate-700">
+                            <strong>Contoh:</strong> <em>JIKA</em> cuaca mendung, <em>MAKA</em> bawa payung. <em>JIKA TIDAK</em>, bawa topi.
+                        </div>
+                    </div>
+
+                    <!-- Kondisi Berhenti -->
+                    <div class="p-4 rounded-2xl bg-pink-50/70 border border-pink-100">
+                        <h3 class="font-bold text-pink-950 text-sm mb-1.5 flex items-center gap-2">
+                            <i class="fa-solid fa-rotate text-pink-600"></i> Perulangan & Kondisi Berhenti
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                            Mengulang proses hingga syarat berhenti (<em>Termination Condition</em>) tercapai agar tidak berjalan selamanya.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-xl text-xs border border-pink-100 text-slate-700">
+                            <strong>Contoh:</strong> Salah sandi login diulang maksimal <strong>3 kali</strong>. Pada percobaan ke-3 gagal, akun terkunci (berhenti).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 Mini Simulator: Login Termination & Sequential Search -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Simulator Login 3x -->
+                    <div class="bg-rose-50/60 border border-rose-200 p-4 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase text-rose-700 bg-rose-200/70 px-2 py-0.5 rounded-md">Simulasi Kondisi Berhenti</span>
+                            <h4 class="font-bold text-slate-800 text-sm mt-1.5 mb-1">Batas Login Salah (Maks 3x)</h4>
+                            <p class="text-[11px] text-slate-600 mb-3">Coba tekan tombol salah sandi untuk melihat kapan perulangan berhenti.</p>
+                            <div id="login-status" class="bg-white p-2.5 rounded-xl border border-rose-100 text-xs text-slate-700 mb-3">
+                                Percobaan gagal: <strong id="login-count">0</strong> / 3 <br>
+                                <span id="login-msg" class="text-emerald-600 font-semibold">Status: Akun Aktif</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="btn-wrong-pass" onclick="tryWrongLogin()" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-xs font-bold rounded-xl transition">
+                                Input Sandi Salah
+                            </button>
+                            <button onclick="resetLoginSim()" class="px-3 py-2 bg-white border border-rose-300 text-rose-700 text-xs font-bold rounded-xl hover:bg-rose-100 transition">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Sequential Search -->
+                    <div class="bg-sky-50/60 border border-sky-200 p-4 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase text-sky-700 bg-sky-200/70 px-2 py-0.5 rounded-md">Sequential Search</span>
+                            <h4 class="font-bold text-slate-800 text-sm mt-1.5 mb-1">Cari Buku "Bintang Kejora"</h4>
+                            <p class="text-[11px] text-slate-600 mb-2">Pencarian beruntun mengecek tumpukan satu per satu hingga ketemu.</p>
+                            <div id="book-stack-visual" class="space-y-1 mb-3">
+                                <!-- Diisi JS -->
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="btn-search-step" onclick="stepSearchBook()" class="flex-1 py-2 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-bold rounded-xl transition">
+                                Cek Tumpukan Berikutnya
+                            </button>
+                            <button onclick="resetBookSearch()" class="px-3 py-2 bg-white border border-sky-300 text-sky-700 text-xs font-bold rounded-xl hover:bg-sky-100 transition">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulator Pola Gelang Manik-Manik -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-5 rounded-2xl shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400"><i class="fa-solid fa-wand-magic-sparkles"></i> Simulator Pola Deret</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="setBeadPattern('A')" id="pat-A" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-500 text-slate-900 transition">Pola A (M-M-H)</button>
+                            <button onclick="setBeadPattern('B')" id="pat-B" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 hover:bg-white/20 transition">Pola B (P-H-H)</button>
+                        </div>
+                    </div>
+                    <p id="bead-pattern-desc" class="text-xs text-slate-300 mb-3 leading-relaxed">
+                        Sebuah gelang dirangkai dengan pola berulang: <span class="text-rose-400 font-bold">Merah</span> - <span class="text-rose-400 font-bold">Merah</span> - <span class="text-emerald-400 font-bold">Hijau</span>. Masukkan urutan manik ke-<em>n</em> untuk menebak warnanya!
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                        <div class="flex-1 flex items-center bg-slate-700 rounded-xl px-3 py-2 border border-slate-600">
+                            <span class="text-xs text-slate-400 mr-2">Urutan ke-</span>
+                            <input type="number" id="bead-input" min="1" max="999" value="14" class="w-full bg-transparent text-white font-bold text-sm focus:outline-none">
+                        </div>
+                        <button onclick="calculateBead()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-900 font-extrabold text-xs rounded-xl transition shadow">
+                            Cek Warna Manik
+                        </button>
+                    </div>
+
+                    <div id="bead-result" class="mt-3 p-3 rounded-xl bg-slate-700/70 border border-slate-600 text-xs text-slate-200">
+                        <!-- Hasil perhitungan muncul di sini -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 3: EFISIENSI & EKSEKUSI PARALEL
+             ========================================== -->
+        <section id="bab3" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-emerald-600 text-white font-black flex items-center justify-center shadow-md">3</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Efisiensi & Manajemen Waktu</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+                <!-- Eksekusi Paralel -->
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base mb-1">Eksekusi Paralel vs Sekuensial</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        <strong>Eksekusi Paralel</strong> adalah mengerjakan dua atau lebih tugas mandiri secara <strong>bersamaan</strong> untuk menghemat total waktu. Contoh: Mendidihkan air (15 menit) <em>sambil</em> memotong bumbu dapur (10 menit).
+                    </p>
+
+                    <!-- Interaktif Bandingkan Waktu -->
+                    <div class="bg-emerald-50/70 border border-emerald-200 p-4 rounded-2xl">
+                        <div class="flex gap-2 mb-3">
+                            <button onclick="toggleExecMode('sekuensial')" id="btn-seq" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 shadow-sm transition">
+                                Cara Berurutan (25 Menit)
+                            </button>
+                            <button onclick="toggleExecMode('paralel')" id="btn-par" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">
+                                Cara Paralel (15 Menit)
+                            </button>
+                        </div>
+                        <div id="exec-visual" class="text-xs text-slate-700 space-y-2">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Contoh Tabel Penjadwalan Pameran Paralel -->
+                    <div class="mt-4 bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                        <h4 class="font-bold text-slate-800 text-xs mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-calendar-check text-emerald-600"></i> Contoh Penerapan: Jadwal Persiapan Pameran (5 Jam vs 9 Jam)
+                        </h4>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-[11px] text-left bg-white">
+                                <thead class="bg-slate-800 text-white">
+                                    <tr>
+                                        <th class="px-3 py-2">Waktu</th>
+                                        <th class="px-3 py-2">Kegiatan yang Dikerjakan</th>
+                                        <th class="px-3 py-2">Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-700">
+                                    <tr>
+                                        <td class="px-3 py-2 font-bold">Jam ke-1</td>
+                                        <td class="px-3 py-2">Membagi tugas kelompok</td>
+                                        <td class="px-3 py-2 text-slate-500">Harus di awal</td>
+                                    </tr>
+                                    <tr class="bg-emerald-50/60">
+                                        <td class="px-3 py-2 font-bold text-emerald-800">Jam ke-2 s.d 4</td>
+                                        <td class="px-3 py-2 font-semibold text-emerald-900">Buat undangan + Siapkan karya + Tata meja</td>
+                                        <td class="px-3 py-2 font-bold text-emerald-700">Paralel (Bersamaan)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-3 py-2 font-bold">Jam ke-5</td>
+                                        <td class="px-3 py-2">Membagikan undangan</td>
+                                        <td class="px-3 py-2 text-slate-500">Setelah undangan jadi</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-[11px] text-emerald-700 font-semibold mt-2">💡 Total waktu optimal hanya <strong>5 Jam</strong> (menghemat 4 jam dibandingkan dikerjakan berurutan selama 9 jam).</p>
+                    </div>
+                </div>
+
+                <!-- Optimasi Rute, Ekskul Non-Overlapping & Restrukturisasi Piket -->
+                <div class="border-t border-slate-100 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-amber-50/70 border border-amber-200 p-3.5 rounded-2xl">
+                        <h4 class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-route text-amber-600 mr-1"></i> Optimasi Rute Perjalanan</h4>
+                        <p class="text-slate-600 leading-relaxed">
+                            Jarak terdekat <strong>belum tentu</strong> paling cepat. Jika Rute A (2 km) sedang macet butuh 25 menit, sedangkan Rute B (3 km) lancar hanya 10 menit, maka <strong>Rute B</strong> lebih optimal.
+                        </p>
+                    </div>
+                    <div class="bg-purple-50/70 border border-purple-200 p-3.5 rounded-2xl">
+                        <h4 class="font-bold text-purple-900 mb-1"><i class="fa-solid fa-clock-rotate-left text-purple-600 mr-1"></i> Tanpa Tabrakan & Restrukturisasi</h4>
+                        <p class="text-slate-600 leading-relaxed">
+                            Saat memilih ekskul (Tari, PMR, KIR, Robotik), pastikan jamnya tidak <em>overlapping</em>. Jika teman piket sakit, geser jadwal dengan syarat <strong>tidak ada siswa piket 2 hari berturut-turut</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Irisan Waktu Luang -->
+                <div class="border-t border-slate-100 pt-4">
+                    <h3 class="font-bold text-slate-800 text-base mb-1">Menentukan Irisan Waktu Luang (Common Free Time)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Untuk menentukan jadwal rapat kelompok tanpa tabrakan (<em>overlapping</em>), cari jam di mana semua anggota sama-sama kosong.
+                    </p>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold text-slate-700">• Andi luang:</span>
+                            <span class="font-mono bg-white px-2 py-0.5 rounded border">14.00 – 16.00</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold text-slate-700">• Bela luang:</span>
+                            <span class="font-mono bg-white px-2 py-0.5 rounded border">15.00 – 17.30</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold text-slate-700">• Ciko luang:</span>
+                            <span class="font-mono bg-white px-2 py-0.5 rounded border">14.30 – 16.30</span>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-emerald-700 font-bold">
+                            <span>✅ Irisan Waktu Rapat Bersama:</span>
+                            <span class="bg-emerald-100 px-2.5 py-1 rounded-lg">15.00 – 16.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 4: STRUKTUR DATA (QUEUE & STACK)
+             ========================================== -->
+        <section id="bab4" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-amber-500 text-white font-black flex items-center justify-center shadow-md">4</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Struktur Data: Queue & Stack</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Struktur data mengatur bagaimana data disimpan dan diambil kembali. Coba simulasikan langsung perbedaan antara <strong>Antrean (Queue)</strong> dan <strong>Tumpukan (Stack)</strong> di bawah ini!
+                </p>
+
+                <!-- Simulator Interaktif Queue vs Stack -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Simulator QUEUE -->
+                    <div class="border-2 border-emerald-200 bg-emerald-50/40 p-4 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-black text-emerald-800 text-base">QUEUE (Antrean)</h3>
+                                <span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">FIFO</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 mb-3"><strong>First In, First Out:</strong> Masuk pertama, keluar pertama (Contoh: Antrean UKS/Kasir).</p>
+                            
+                            <!-- Visual Antrean -->
+                            <div class="bg-white border border-emerald-200 rounded-xl p-2.5 min-h-[60px] flex items-center gap-1.5 overflow-x-auto mb-3" id="queue-visual">
+                                <!-- Diisi JS -->
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="pushQueue()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold rounded-xl transition">
+                                + Siswa Masuk
+                            </button>
+                            <button onclick="popQueue()" class="flex-1 py-2 bg-white hover:bg-emerald-100 active:scale-95 text-emerald-800 border border-emerald-300 text-xs font-bold rounded-xl transition">
+                                Layani (Keluar)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulator STACK -->
+                    <div class="border-2 border-orange-200 bg-orange-50/40 p-4 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-black text-orange-800 text-base">STACK (Tumpukan)</h3>
+                                <span class="text-[10px] font-bold bg-orange-600 text-white px-2 py-0.5 rounded-full">LIFO</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 mb-3"><strong>Last In, First Out:</strong> Masuk terakhir, diambil pertama (Contoh: Tumpukan kardus/Undo).</p>
+                            
+                            <!-- Visual Tumpukan -->
+                            <div class="bg-white border border-orange-200 rounded-xl p-2.5 min-h-[60px] flex flex-col-reverse gap-1 mb-3" id="stack-visual">
+                                <!-- Diisi JS -->
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="pushStack()" class="flex-1 py-2 bg-orange-600 hover:bg-orange-700 active:scale-95 text-white text-xs font-bold rounded-xl transition">
+                                + Tumpuk Kardus
+                            </button>
+                            <button onclick="popStack()" class="flex-1 py-2 bg-white hover:bg-orange-100 active:scale-95 text-orange-800 border border-orange-300 text-xs font-bold rounded-xl transition">
+                                Ambil Atas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sorting & Searching Ringkas -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="font-bold text-slate-800 block mb-1"><i class="fa-solid fa-arrow-up-1-9 text-primary-600"></i> Pengurutan (Sorting)</span>
+                            <p class="text-slate-600"><strong>Ascending:</strong> Urut naik (A–Z, 1–100).<br><strong>Descending:</strong> Urut turun (Z–A, 100–1).</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-slate-800 block mb-1"><i class="fa-solid fa-magnifying-glass text-primary-600"></i> Pencarian (Searching)</span>
+                            <p class="text-slate-600">Mencari file di folder yang <strong>sudah terstruktur & terurut</strong> jauh lebih cepat daripada di folder <em>Downloads</em> yang acak.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Playground: Sorting & Insertion -->
+                    <div class="border-t border-slate-200 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Sorting Nilai Ulangan -->
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <span class="text-[10px] font-extrabold uppercase text-primary-600">Coba Sorting Nilai Ulangan</span>
+                            <div id="sort-visual" class="flex flex-wrap gap-1.5 my-2.5">
+                                <!-- Diisi JS -->
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button onclick="sortScores('asc')" class="flex-1 py-1.5 bg-primary-600 text-white text-[11px] font-bold rounded-lg hover:bg-primary-700 transition">Naik (Asc)</button>
+                                <button onclick="sortScores('desc')" class="flex-1 py-1.5 bg-indigo-100 text-indigo-800 text-[11px] font-bold rounded-lg hover:bg-indigo-200 transition">Turun (Desc)</button>
+                                <button onclick="sortScores('reset')" class="px-2.5 py-1.5 bg-slate-100 text-slate-600 text-[11px] font-bold rounded-lg hover:bg-slate-200 transition">Acak</button>
+                            </div>
+                        </div>
+
+                        <!-- Insertion Nama Presensi -->
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <span class="text-[10px] font-extrabold uppercase text-emerald-600">Coba Insertion (Penyisipan)</span>
+                            <div id="insert-visual" class="flex flex-wrap gap-1.5 my-2.5">
+                                <!-- Diisi JS -->
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button id="btn-insert-citra" onclick="insertCitra()" class="flex-1 py-1.5 bg-emerald-600 text-white text-[11px] font-bold rounded-lg hover:bg-emerald-700 transition">+ Sisipkan "Citra"</button>
+                                <button onclick="resetInsertion()" class="px-2.5 py-1.5 bg-slate-100 text-slate-600 text-[11px] font-bold rounded-lg hover:bg-slate-200 transition">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAB 5: REPRESENTASI & PEMODELAN DATA
+             ========================================== -->
+        <section id="bab5" class="scroll-mt-28 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-sky-600 text-white font-black flex items-center justify-center shadow-md">5</span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800">Representasi & Pemodelan Data</h2>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Informasi berbentuk cerita panjang (deskriptif) sering sulit dibandingkan. Dengan <strong>Pemodelan Data</strong>, kita mengubahnya ke dalam <strong>tabel terstruktur</strong> agar mudah dibaca.
+                </p>
+
+                <!-- Contoh Transformasi Teks ke Tabel -->
+                <div class="bg-sky-50/70 border border-sky-200 p-4 rounded-2xl space-y-3">
+                    <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-sky-100">
+                        <span class="font-bold text-sky-800 block mb-1">📄 Data Deskriptif (Cerita):</span>
+                        "Kucing hidup di darat, bernapas dengan paru-paru, dan berkaki 4. Ikan hidup di air, bernapas dengan insang, dan tidak berkaki. Bebek hidup di darat & air, bernapas dengan paru-paru, dan berkaki 2."
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-sky-200">
+                        <table class="w-full text-xs text-left bg-white">
+                            <thead class="bg-sky-600 text-white">
+                                <tr>
+                                    <th class="px-3 py-2">Nama Hewan</th>
+                                    <th class="px-3 py-2">Habitat</th>
+                                    <th class="px-3 py-2">Alat Pernapasan</th>
+                                    <th class="px-3 py-2 text-center">Jumlah Kaki</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">Kucing</td>
+                                    <td class="px-3 py-2">Darat</td>
+                                    <td class="px-3 py-2">Paru-paru</td>
+                                    <td class="px-3 py-2 text-center">4</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">Ikan</td>
+                                    <td class="px-3 py-2">Air</td>
+                                    <td class="px-3 py-2">Insang</td>
+                                    <td class="px-3 py-2 text-center">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">Bebek</td>
+                                    <td class="px-3 py-2">Darat & Air</td>
+                                    <td class="px-3 py-2">Paru-paru</td>
+                                    <td class="px-3 py-2 text-center">2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Contoh 2: Klasifikasi Inventaris Sarana Kelas (Interaktif) -->
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm">📦 Klasifikasi Inventaris Sarana Kelas</h3>
+                            <p class="text-[11px] text-slate-500">Kelompokkan barang acak ke dalam kategori yang logis. Coba filter kategorinya:</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="filterInventory('Semua')" class="inv-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white transition" id="inv-Semua">Semua</button>
+                            <button onclick="filterInventory('Mebel')" class="inv-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-300 text-slate-700 transition" id="inv-Mebel">Mebel</button>
+                            <button onclick="filterInventory('Elektronik')" class="inv-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-300 text-slate-700 transition" id="inv-Elektronik">Elektronik</button>
+                            <button onclick="filterInventory('Alat Kelas')" class="inv-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-300 text-slate-700 transition" id="inv-Alat Kelas">Alat Kelas</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-xs text-left bg-white">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="px-3 py-2">Kategori</th>
+                                    <th class="px-3 py-2">Nama Barang</th>
+                                    <th class="px-3 py-2 text-center">Jumlah</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody" class="divide-y divide-slate-100 text-slate-700">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             MINI KUIS INTERAKTIF (CEK PEMAHAMAN)
+             ========================================== -->
+        <section class="bg-gradient-to-br from-primary-900 to-slate-900 text-white p-6 rounded-3xl shadow-lg">
+            <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center gap-2 text-amber-400 text-xs font-extrabold uppercase tracking-wider">
+                    <i class="fa-solid fa-trophy"></i> Tantangan Cepat
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Skor: <span id="quiz-score" class="text-amber-300">0</span> / 6</span>
+                    <button onclick="resetMiniQuiz()" class="text-[11px] bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-full transition">Ulangi</button>
+                </div>
+            </div>
+            <h2 class="text-lg sm:text-xl font-black mb-2">Uji Pemahamanmu Sekarang!</h2>
+            <p class="text-xs text-indigo-200 mb-4">Jawab 6 pertanyaan singkat berikut untuk mengecek pemahamanmu tentang seluruh materi Berpikir Komputasional.</p>
+
+            <div id="mini-quiz-box" class="space-y-4">
+                <!-- Diisi oleh JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 px-4 text-xs text-slate-500 border-t border-slate-200 mt-10 bg-white">
+        <p class="font-bold text-slate-700">Modul Pembelajaran Interaktif Informatika Kelas VII</p>
+        <p class="mt-1">Materi Berpikir Komputasional • Desain Responsif Mobile-First</p>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT UNTUK INTERAKTIVITAS
+         ========================================== -->
+    <script>
+        // --- 1. LOGIKA 4 PILAR BERPIKIR KOMPUTASIONAL ---
+        const pillarsData = {
+            dekomposisi: {
+                title: "1. Dekomposisi (Decomposition)",
+                desc: "Memecah masalah atau tugas besar yang rumit menjadi bagian-bagian kecil agar lebih mudah dikerjakan dan dikelola.",
+                example: "Persiapan Pesta Ulang Tahun dipecah menjadi 3 tugas kecil: (1) Tim Dekorasi, (2) Tim Konsumsi, dan (3) Tim Undangan. Begitu juga katering Ibu Rina yang membagi tugas memasak nasi, lauk, dan pengemasan."
+            },
+            pola: {
+                title: "2. Pengenalan Pola (Pattern Recognition)",
+                desc: "Mengamati kesamaan, keteraturan, atau pengulangan dalam suatu masalah untuk mempermudah prediksi dan penyelesaian.",
+                example: "Saat melipat origami bunga sebanyak 10 kelopak, kita menyadari langkah ke-3 dan ke-4 selalu memiliki pola lipatan yang sama persis."
+            },
+            abstraksi: {
+                title: "3. Abstraksi (Abstraction)",
+                desc: "Menyaring informasi dengan cara fokus pada bagian yang penting/relevan saja dan mengabaikan detail sepele.",
+                example: "Saat melihat rute tercepat di Google Maps, kita hanya fokus pada garis jalan dan indikator kemacetan, lalu mengabaikan warna cat rumah atau bentuk pohon di sekitar jalan."
+            },
+            algoritma: {
+                title: "4. Algoritma (Algorithm)",
+                desc: "Menyusun langkah-langkah penyelesaian masalah secara sistematis, urut, dan logis dari awal sampai akhir.",
+                example: "Prosedur cuci tangan standar kesehatan: (1) Basahi tangan → (2) Tuang sabun → (3) Gosok jari & kuku → (4) Bilas air bersih → (5) Keringkan."
+            }
+        };
+
+        function selectPillar(key) {
+            // Reset semua tombol
+            document.querySelectorAll('.pilar-btn').forEach(btn => {
+                btn.classList.remove('border-primary-500', 'bg-primary-50');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            // Aktifkan tombol yang diklik
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.classList.remove('border-slate-200', 'bg-white');
+            activeBtn.classList.add('border-primary-500', 'bg-primary-50');
+
+            // Render konten
+            const data = pillarsData[key];
+            const box = document.getElementById('pillar-content');
+            box.innerHTML = `
+                <h4 class="font-extrabold text-primary-900 text-sm mb-1.5">${data.title}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">${data.desc}</p>
+                <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs text-slate-700">
+                    <span class="font-bold text-primary-600">🎯 Contoh Nyata:</span> ${data.example}
+                </div>
+            `;
+        }
+
+        // --- 1B. SIMULATOR DEBUGGING CUCI TANGAN ---
+        const correctHandwashOrder = [
+            "1. Basahi tangan",
+            "2. Tuang sabun",
+            "3. Gosok jari & kuku",
+            "4. Bilas air bersih",
+            "5. Keringkan tangan"
+        ];
+        const shuffledHandwash = [
+            "3. Gosok jari & kuku",
+            "5. Keringkan tangan",
+            "1. Basahi tangan",
+            "4. Bilas air bersih",
+            "2. Tuang sabun"
+        ];
+        let userHandwashSelection = [];
+
+        function renderDebugGame() {
+            const optBox = document.getElementById('debug-options');
+            const selBox = document.getElementById('debug-selected');
+            const fbBox = document.getElementById('debug-feedback');
+
+            optBox.innerHTML = shuffledHandwash.map((step) => {
+                const isUsed = userHandwashSelection.includes(step);
+                const label = step.substring(3); // Hilangkan angka agar menantang
+                return `
+                    <button onclick="pickDebugStep('${step}')" ${isUsed ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isUsed ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white text-indigo-900 border-indigo-300 hover:bg-indigo-100 active:scale-95'}">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+
+            if (userHandwashSelection.length === 0) {
+                selBox.innerHTML = `<span class="text-slate-400 italic text-[11px]">Belum ada langkah dipilih...</span>`;
+                fbBox.classList.add('hidden');
+            } else {
+                selBox.innerHTML = userHandwashSelection.map((step, idx) => `
+                    <span class="px-2 py-1 bg-indigo-100 text-indigo-800 rounded-lg font-bold text-[11px]">${idx + 1}. ${step.substring(3)}</span>
+                `).join('<i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>');
+
+                if (userHandwashSelection.length === correctHandwashOrder.length) {
+                    const isExact = userHandwashSelection.every((val, i) => val === correctHandwashOrder[i]);
+                    fbBox.classList.remove('hidden');
+                    if (isExact) {
+                        fbBox.className = "mt-2.5 text-xs p-2.5 rounded-xl font-medium bg-emerald-100 text-emerald-800 border border-emerald-300";
+                        fbBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Sempurna! Urutan prosedur cuci tangan sudah benar dan bebas bug.`;
+                    } else {
+                        fbBox.className = "mt-2.5 text-xs p-2.5 rounded-xl font-medium bg-rose-100 text-rose-800 border border-rose-300";
+                        fbBox.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Masih ada urutan yang terbalik (terjadi bug). Klik "Ulangi" dan coba susun lagi!`;
+                    }
+                }
+            }
+        }
+
+        function pickDebugStep(step) {
+            if (!userHandwashSelection.includes(step)) {
+                userHandwashSelection.push(step);
+                renderDebugGame();
+            }
+        }
+
+        function resetDebugSteps() {
+            userHandwashSelection = [];
+            renderDebugGame();
+        }
+
+        // --- 2A. SIMULATOR LOGIN TERMINATION (3x) ---
+        let loginAttempts = 0;
+
+        function tryWrongLogin() {
+            if (loginAttempts >= 3) return;
+            loginAttempts++;
+            document.getElementById('login-count').innerText = loginAttempts;
+            const msg = document.getElementById('login-msg');
+            const btn = document.getElementById('btn-wrong-pass');
+
+            if (loginAttempts < 3) {
+                msg.className = "text-amber-600 font-semibold";
+                msg.innerText = `Sandi salah! Sisa kesempatan: ${3 - loginAttempts}x`;
+            } else {
+                msg.className = "text-rose-600 font-extrabold";
+                msg.innerText = "🔒 AKUN TERKUNCI! (Kondisi Berhenti Tercapai)";
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function resetLoginSim() {
+            loginAttempts = 0;
+            document.getElementById('login-count').innerText = "0";
+            const msg = document.getElementById('login-msg');
+            msg.className = "text-emerald-600 font-semibold";
+            msg.innerText = "Status: Akun Aktif";
+            const btn = document.getElementById('btn-wrong-pass');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        // --- 2B. SIMULATOR SEQUENTIAL SEARCH (BUKU BINTANG KEJORA) ---
+        const bookList = ["1. Laskar Pelangi", "2. Kamus Inggris", "3. Atlas Dunia", "4. Bintang Kejora", "5. Matematika 7"];
+        let currentSearchIdx = -1;
+
+        function renderBookSearch() {
+            const box = document.getElementById('book-stack-visual');
+            box.innerHTML = bookList.map((book, idx) => {
+                let style = "bg-white text-slate-600 border-slate-200";
+                let icon = "";
+                if (idx < currentSearchIdx) {
+                    style = "bg-slate-100 text-slate-400 border-slate-200 line-through";
+                    icon = "❌ ";
+                } else if (idx === currentSearchIdx) {
+                    if (idx === 3) {
+                        style = "bg-emerald-600 text-white border-emerald-700 font-bold ring-2 ring-emerald-300";
+                        icon = "✅ KETEMU! ";
+                    } else {
+                        style = "bg-amber-100 text-amber-900 border-amber-300 font-bold";
+                        icon = "🔍 ";
+                    }
+                }
+                return `<div class="px-2.5 py-1 rounded-lg border text-[11px] transition ${style}">${icon}${book}</div>`;
+            }).join('');
+        }
+
+        function stepSearchBook() {
+            if (currentSearchIdx >= 3) return; // Berhenti begitu ketemu di index 3 (tumpukan ke-4)
+            currentSearchIdx++;
+            renderBookSearch();
+            if (currentSearchIdx === 3) {
+                const btn = document.getElementById('btn-search-step');
+                btn.innerText = "Ditemukan di Tumpukan ke-4!";
+                btn.disabled = true;
+                btn.classList.add('opacity-70', 'cursor-not-allowed');
+            }
+        }
+
+        function resetBookSearch() {
+            currentSearchIdx = -1;
+            const btn = document.getElementById('btn-search-step');
+            btn.innerText = "Cek Tumpukan Berikutnya";
+            btn.disabled = false;
+            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            renderBookSearch();
+        }
+
+        // --- 2C. SIMULATOR POLA GELANG MANIK-MANIK ---
+        let currentBeadPattern = 'A';
+
+        function setBeadPattern(pat) {
+            currentBeadPattern = pat;
+            const btnA = document.getElementById('pat-A');
+            const btnB = document.getElementById('pat-B');
+            const desc = document.getElementById('bead-pattern-desc');
+
+            if (pat === 'A') {
+                btnA.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-500 text-slate-900 transition";
+                btnB.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 hover:bg-white/20 transition";
+                desc.innerHTML = `Sebuah gelang dirangkai dengan pola berulang: <span class="text-rose-400 font-bold">Merah</span> - <span class="text-rose-400 font-bold">Merah</span> - <span class="text-emerald-400 font-bold">Hijau</span>. Masukkan urutan manik ke-<em>n</em> untuk menebak warnanya!`;
+            } else {
+                btnB.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-500 text-slate-900 transition";
+                btnA.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 hover:bg-white/20 transition";
+                desc.innerHTML = `Sebuah gelang dirangkai dengan pola berulang: <span class="text-white font-bold underline">Putih</span> - <span class="text-slate-400 font-bold">Hitam</span> - <span class="text-slate-400 font-bold">Hitam</span>. Masukkan urutan manik ke-<em>n</em> untuk menebak warnanya!`;
+            }
+            calculateBead();
+        }
+
+        function calculateBead() {
+            const input = document.getElementById('bead-input');
+            const n = parseInt(input.value);
+            const resultBox = document.getElementById('bead-result');
+
+            if (isNaN(n) || n < 1) {
+                resultBox.innerHTML = `<span class="text-rose-400 font-bold">Masukkan angka urutan minimal 1!</span>`;
+                return;
+            }
+
+            const remainder = n % 3;
+            let colorBadge = "";
+            let explanation = "";
+
+            if (currentBeadPattern === 'A') {
+                // Pola A: 1=Merah, 2=Merah, 0=Hijau
+                if (remainder === 1) {
+                    colorBadge = `<span class="inline-block px-2 py-0.5 rounded bg-rose-500 text-white font-bold">MERAH</span>`;
+                    explanation = `${n} dibagi 3 = ${Math.floor(n/3)} sisa <strong>1</strong>. Urutan ke-1 pada Pola A adalah Merah.`;
+                } else if (remainder === 2) {
+                    colorBadge = `<span class="inline-block px-2 py-0.5 rounded bg-rose-500 text-white font-bold">MERAH</span>`;
+                    explanation = `${n} dibagi 3 = ${Math.floor(n/3)} sisa <strong>2</strong>. Urutan ke-2 pada Pola A adalah Merah.`;
+                } else {
+                    colorBadge = `<span class="inline-block px-2 py-0.5 rounded bg-emerald-500 text-white font-bold">HIJAU</span>`;
+                    explanation = `${n} habis dibagi 3 (sisa <strong>0</strong>). Urutan terakhir pada Pola A adalah Hijau.`;
+                }
+            } else {
+                // Pola B: 1=Putih, 2=Hitam, 0=Hitam
+                if (remainder === 1) {
+                    colorBadge = `<span class="inline-block px-2 py-0.5 rounded bg-white text-slate-900 font-bold">PUTIH</span>`;
+                    explanation = `${n} dibagi 3 = ${Math.floor(n/3)} sisa <strong>1</strong>. Urutan ke-1 pada Pola B adalah Putih.`;
+                } else if (remainder === 2) {
+                    colorBadge = `<span class="inline-block px-2 py-0.5 rounded bg-slate-950 border border-slate-500 text-white font-bold">HITAM</span>`;
+                    explanation = `${n} dibagi 3 = ${Math.floor(n/3)} sisa <strong>2</strong>. Urutan ke-2 pada Pola B adalah Hitam.`;
+                } else {
+                    colorBadge = `<span class="inline-block px-2 py-0.5 rounded bg-slate-950 border border-slate-500 text-white font-bold">HITAM</span>`;
+                    explanation = `${n} habis dibagi 3 (sisa <strong>0</strong>). Urutan terakhir pada Pola B adalah Hitam.`;
+                }
+            }
+
+            resultBox.innerHTML = `
+                <div class="flex items-center justify-between mb-1">
+                    <span>Manik urutan ke-<strong>${n}</strong> berwarna:</span>
+                    ${colorBadge}
+                </div>
+                <p class="text-[11px] text-slate-400">${explanation}</p>
+            `;
+        }
+
+        // --- 3. VISUALISASI EKSEKUSI PARALEL VS SEKUENSIAL ---
+        function toggleExecMode(mode) {
+            const btnSeq = document.getElementById('btn-seq');
+            const btnPar = document.getElementById('btn-par');
+            const visual = document.getElementById('exec-visual');
+
+            if (mode === 'sekuensial') {
+                btnSeq.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm transition";
+                btnPar.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 shadow-sm transition";
+                visual.innerHTML = `
+                    <div class="bg-white p-3 rounded-xl border border-rose-200 space-y-2">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span>1. Mendidihkan air (Menit 0–15)</span>
+                            <span class="font-bold text-rose-600">15 Menit</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-rose-500 h-full w-3/5"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span>2. Baru memotong bumbu (Menit 15–25)</span>
+                            <span class="font-bold text-rose-600">10 Menit</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex">
+                            <div class="w-3/5"></div>
+                            <div class="bg-amber-500 h-full w-2/5"></div>
+                        </div>
+                        <p class="text-[11px] font-bold text-rose-700 pt-1">❌ Total Waktu: 15 + 10 = 25 Menit (Kurang Efisien)</p>
+                    </div>
+                `;
+            } else {
+                btnPar.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition";
+                btnSeq.className = "flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 shadow-sm transition";
+                visual.innerHTML = `
+                    <div class="bg-white p-3 rounded-xl border border-emerald-200 space-y-2">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span>1. Mendidihkan air (Menit 0–15)</span>
+                            <span class="font-bold text-emerald-600">15 Menit</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-full w-full"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span>2. Memotong bumbu <em>sambil</em> air dipanaskan (Menit 0–10)</span>
+                            <span class="font-bold text-emerald-600">Paralel</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-amber-500 h-full w-2/3"></div>
+                        </div>
+                        <p class="text-[11px] font-bold text-emerald-700 pt-1">✅ Total Waktu: Hanya 15 Menit (Hemat 10 Menit!)</p>
+                    </div>
+                `;
+            }
+        }
+
+        // --- 4. SIMULATOR QUEUE & STACK ---
+        let queueItems = ["Siswa 1", "Siswa 2"];
+        let queueCounter = 3;
+
+        function renderQueue() {
+            const box = document.getElementById('queue-visual');
+            if (queueItems.length === 0) {
+                box.innerHTML = `<span class="text-[11px] text-slate-400 italic mx-auto">Antrean kosong</span>`;
+                return;
+            }
+            box.innerHTML = queueItems.map((item, idx) => `
+                <div class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 ${idx === 0 ? 'bg-emerald-600 text-white ring-2 ring-emerald-300' : 'bg-emerald-100 text-emerald-900'}">
+                    ${idx === 0 ? '👑 ' : ''}${item}
+                </div>
+            `).join('<i class="fa-solid fa-arrow-left text-[10px] text-slate-400"></i>');
+        }
+
+        function pushQueue() {
+            if (queueItems.length >= 5) return;
+            queueItems.push(`Siswa ${queueCounter++}`);
+            renderQueue();
+        }
+
+        function popQueue() {
+            if (queueItems.length > 0) {
+                queueItems.shift(); // Hapus elemen paling depan (FIFO)
+                renderQueue();
+            }
+        }
+
+        let stackItems = ["Kardus 1", "Kardus 2"];
+        let stackCounter = 3;
+
+        function renderStack() {
+            const box = document.getElementById('stack-visual');
+            if (stackItems.length === 0) {
+                box.innerHTML = `<span class="text-[11px] text-slate-400 italic text-center my-auto">Tumpukan kosong</span>`;
+                return;
+            }
+            box.innerHTML = stackItems.map((item, idx) => {
+                const isTop = idx === stackItems.length - 1;
+                return `
+                <div class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-center ${isTop ? 'bg-orange-600 text-white ring-2 ring-orange-300' : 'bg-orange-100 text-orange-900'}">
+                    ${isTop ? '⬆️ ' : ''}${item}
+                </div>`;
+            }).join('');
+        }
+
+        function pushStack() {
+            if (stackItems.length >= 4) return;
+            stackItems.push(`Kardus ${stackCounter++}`);
+            renderStack();
+        }
+
+        function popStack() {
+            if (stackItems.length > 0) {
+                stackItems.pop(); // Hapus elemen paling atas/terakhir (LIFO)
+                renderStack();
+            }
+        }
+
+        // --- 4B. PLAYGROUND SORTING & INSERTION ---
+        const initialScores = [78, 95, 65, 88, 72];
+        let currentScores = [...initialScores];
+
+        function renderScores() {
+            const box = document.getElementById('sort-visual');
+            box.innerHTML = currentScores.map(val => `
+                <span class="px-2.5 py-1 rounded-lg bg-primary-50 border border-primary-200 text-primary-900 font-bold text-xs">${val}</span>
+            `).join('');
+        }
+
+        function sortScores(type) {
+            if (type === 'asc') {
+                currentScores.sort((a, b) => a - b);
+            } else if (type === 'desc') {
+                currentScores.sort((a, b) => b - a);
+            } else {
+                currentScores = [...initialScores];
+            }
+            renderScores();
+        }
+
+        let attendanceNames = ["Andi", "Budi", "Dedi", "Eka"];
+        let isCitraInserted = false;
+
+        function renderInsertion() {
+            const box = document.getElementById('insert-visual');
+            box.innerHTML = attendanceNames.map(name => `
+                <span class="px-2.5 py-1 rounded-lg font-bold text-xs ${name === 'Citra' ? 'bg-emerald-600 text-white ring-2 ring-emerald-300 animate-fade-in' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${name}</span>
+            `).join('');
+        }
+
+        function insertCitra() {
+            if (isCitraInserted) return;
+            attendanceNames.splice(2, 0, "Citra"); // Sisipkan di antara Budi dan Dedi
+            isCitraInserted = true;
+            const btn = document.getElementById('btn-insert-citra');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            renderInsertion();
+        }
+
+        function resetInsertion() {
+            attendanceNames = ["Andi", "Budi", "Dedi", "Eka"];
+            isCitraInserted = false;
+            const btn = document.getElementById('btn-insert-citra');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            renderInsertion();
+        }
+
+        // --- 4C. FILTER TABEL INVENTARIS KELAS ---
+        const inventoryData = [
+            { kat: "Mebel", nama: "Meja Siswa", jml: 16 },
+            { kat: "Mebel", nama: "Kursi Siswa", jml: 32 },
+            { kat: "Mebel", nama: "Lemari Kelas", jml: 1 },
+            { kat: "Elektronik", nama: "Kipas Angin", jml: 2 },
+            { kat: "Elektronik", nama: "Proyektor LCD", jml: 1 },
+            { kat: "Alat Kelas", nama: "Papan Tulis", jml: 1 },
+            { kat: "Alat Kelas", nama: "Sapu & Pengki", jml: 3 }
+        ];
+
+        function filterInventory(category) {
+            document.querySelectorAll('.inv-btn').forEach(btn => {
+                btn.className = "inv-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-300 text-slate-700 transition";
+            });
+            const active = document.getElementById(`inv-${category}`);
+            if (active) {
+                active.className = "inv-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white transition";
+            }
+
+            const filtered = category === 'Semua' ? inventoryData : inventoryData.filter(item => item.kat === category);
+            const tbody = document.getElementById('inventory-tbody');
+            tbody.innerHTML = filtered.map(item => `
+                <tr>
+                    <td class="px-3 py-2 font-semibold text-sky-700">${item.kat}</td>
+                    <td class="px-3 py-2 font-bold text-slate-800">${item.nama}</td>
+                    <td class="px-3 py-2 text-center">${item.jml}</td>
+                </tr>
+            `).join('');
+        }
+
+        // --- 5. MINI KUIS INTERAKTIF (6 SOAL + SKOR) ---
+        const miniQuizData = [
+            {
+                q: "1. Saat mencari jalan tercepat ke sekolah di Google Maps, kita mengabaikan warna cat rumah warga dan hanya fokus pada garis jalan. Ini adalah penerapan pilar...",
+                options: ["Dekomposisi", "Abstraksi", "Algoritma"],
+                correct: 1,
+                feedback: "Tepat! Abstraksi adalah fokus pada informasi penting dan mengabaikan detail sepele."
+            },
+            {
+                q: "2. Tumpukan piring bersih di dapur di mana piring yang paling terakhir ditaruh akan diambil pertama kali menggunakan prinsip...",
+                options: ["Queue (FIFO)", "Stack (LIFO)", "Sorting"],
+                correct: 1,
+                feedback: "Benar! Stack menggunakan prinsip Last In, First Out (LIFO)."
+            },
+            {
+                q: "3. Pola manik gelang: Putih - Hitam - Hitam (berulang). Apa warna manik pada urutan ke-8?",
+                options: ["Putih", "Hitam"],
+                correct: 1,
+                feedback: "Hebat! 8 dibagi 3 sisa 2. Urutan ke-2 pada pola adalah Hitam."
+            },
+            {
+                q: "4. Memasak air (15 menit) sambil memotong bumbu (10 menit) sehingga total waktu hanya 15 menit menerapkan prinsip...",
+                options: ["Eksekusi Paralel", "Eksekusi Sekuensial", "Debugging"],
+                correct: 0,
+                feedback: "Tepat sekali! Eksekusi paralel mengerjakan dua tugas mandiri secara bersamaan untuk menghemat waktu."
+            },
+            {
+                q: "5. Aturan sistem keamanan: jika salah memasukkan kata sandi sebanyak 3 kali maka akun otomatis terkunci. Syarat 3 kali salah tersebut disebut...",
+                options: ["Dekomposisi", "Termination Condition", "Ascending"],
+                correct: 1,
+                feedback: "Benar! Termination Condition adalah kondisi berhenti yang menghentikan proses perulangan."
+            },
+            {
+                q: "6. Memasukkan nama siswa baru 'Citra' di antara 'Budi' dan 'Dedi' pada daftar absensi yang sudah urut abjad disebut operasi...",
+                options: ["Insertion (Penyisipan)", "Deletion (Penghapusan)", "Queue (Antrean)"],
+                correct: 0,
+                feedback: "Mantap! Insertion adalah menyisipkan elemen baru pada posisi yang tepat di daftar berurutan."
+            }
+        ];
+
+        let quizAnswered = {};
+
+        function renderMiniQuiz() {
+            const container = document.getElementById('mini-quiz-box');
+            container.innerHTML = miniQuizData.map((item, qIdx) => `
+                <div class="bg-white/10 border border-white/15 p-4 rounded-2xl">
+                    <p class="text-xs sm:text-sm font-bold text-white mb-3">${item.q}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkMiniQuiz(${qIdx}, ${oIdx})" id="mq-${qIdx}-${oIdx}" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="mq-fb-${qIdx}" class="hidden mt-2.5 text-xs p-2.5 rounded-xl"></div>
+                </div>
+            `).join('');
+            updateQuizScore();
+        }
+
+        function checkMiniQuiz(qIdx, oIdx) {
+            const item = miniQuizData[qIdx];
+            const fbBox = document.getElementById(`mq-fb-${qIdx}`);
+            fbBox.classList.remove('hidden');
+
+            if (oIdx === item.correct) {
+                quizAnswered[qIdx] = true;
+                fbBox.className = "mt-2.5 text-xs p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 font-medium";
+                fbBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> ${item.feedback}`;
+            } else {
+                if (quizAnswered[qIdx] !== true) quizAnswered[qIdx] = false;
+                fbBox.className = "mt-2.5 text-xs p-2.5 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 font-medium";
+                fbBox.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1"></i> Kurang tepat, coba pilih jawaban lainnya!`;
+            }
+            updateQuizScore();
+        }
+
+        function updateQuizScore() {
+            const correctCount = Object.values(quizAnswered).filter(v => v === true).length;
+            const scoreEl = document.getElementById('quiz-score');
+            if (scoreEl) scoreEl.innerText = correctCount;
+        }
+
+        function resetMiniQuiz() {
+            quizAnswered = {};
+            renderMiniQuiz();
+        }
+
+        // Inisialisasi tampilan awal saat halaman dimuat
+        window.onload = function() {
+            selectPillar('dekomposisi');
+            renderDebugGame();
+            renderBookSearch();
+            calculateBead();
+            toggleExecMode('paralel');
+            renderQueue();
+            renderStack();
+            renderScores();
+            renderInsertion();
+            filterInventory('Semua');
+            renderMiniQuiz();
+        };
+    </script>
+</body>
+</html>
